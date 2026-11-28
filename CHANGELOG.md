@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.5.0](https://github.com/sushidev-team/fairu-sdk/compare/v1.4.0...v1.5.0) (2026-11-28)
+
+
+### Features
+
+* add sub-tenant deletion mutation (FAIRU-55) ([b0c8dfe](https://github.com/sushidev-team/fairu-sdk/commit/b0c8dfe1a74f75184ca8cdb2930d80c767f43352))
+* add sub-tenant deletion mutation (FAIRU-55) ([a7f94cc](https://github.com/sushidev-team/fairu-sdk/commit/a7f94ccf893906927de4e15204cf23c53b773929))
+* sync Fairu API and add Laravel-tested contract fixtures ([4dc646a](https://github.com/sushidev-team/fairu-sdk/commit/4dc646a832129ed428b7a49541a6e27631b0f897))
+* sync Fairu API with Laravel-tested offline fixtures ([b694076](https://github.com/sushidev-team/fairu-sdk/commit/b694076b281e342f1989ed416f73f87380745749))
+
+
+### Bug Fixes
+
+* preserve provisioning secrets and make schema refreshes reliable ([d62b73f](https://github.com/sushidev-team/fairu-sdk/commit/d62b73f797900f47a76284d7dd03b79810f9aac1))
+
 ## [1.4.0](https://github.com/sushidev-team/fairu-sdk/compare/v1.3.0...v1.4.0) (2026-11-04)
 
 
