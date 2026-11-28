@@ -63,15 +63,9 @@ class DiskFragments
                 'id',
                 'name',
             ]))
-            ->with('credentials', fn (FragmentBuilder $f) => $f->select([
-                'ftp_host',
-                'ftp_port',
-                'ftp_username',
-                'key',
-                'region',
-                'bucket',
-                'endpoint',
-                'url',
-            ]));
+            ->with('credentials', fn (FragmentBuilder $f) => $f
+                ->field('__typename')
+                ->with('... on FairuDiskFTPCredentials', fn (FragmentBuilder $ftp) => $ftp->select(['ftp_host', 'ftp_port', 'ftp_username']))
+                ->with('... on FairuDiskS3Credentials', fn (FragmentBuilder $s3) => $s3->select(['key', 'region', 'bucket', 'endpoint', 'url'])));
     }
 }

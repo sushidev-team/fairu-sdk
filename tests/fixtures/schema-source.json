@@ -1,0 +1,9 @@
+{
+  "source_repository": "sushidev-team/fairu-app",
+  "source_commit": "0e2de2f02d2d582257767c923f3710c2c74e4660",
+  "source_pr": 728,
+  "operations": 166,
+  "queries": 63,
+  "mutations": 103,
+  "note": "Schema snapshot includes the radio/channel API from PR #728; production requires a matching server release."
+}

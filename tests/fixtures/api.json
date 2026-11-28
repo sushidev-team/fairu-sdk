@@ -1,0 +1,2380 @@
+{
+    "fairuHealthCheck": {
+        "variables": {},
+        "data": {
+            "fairuHealthCheck": {
+                "__typename": "FairuHealthStatus"
+            }
+        }
+    },
+    "fairuSupportedDomains": {
+        "variables": {},
+        "data": {
+            "fairuSupportedDomains": [
+                "Fixture fairuSupportedDomains"
+            ]
+        }
+    },
+    "fairuTenant": {
+        "variables": {},
+        "data": {
+            "fairuTenant": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuFile": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "fairuFileByPath": {
+        "variables": {
+            "path": "Fixture path"
+        },
+        "data": {
+            "fairuFileByPath": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "fairuFileByFingerprint": {
+        "variables": {
+            "fingerprint": "Fixture fingerprint"
+        },
+        "data": {
+            "fairuFileByFingerprint": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "fairuSearch": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search",
+            "folders": [],
+            "includeDescendants": true,
+            "orderBy": "Fixture orderBy",
+            "orderDirection": "ASC"
+        },
+        "data": {
+            "fairuSearch": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuFileComments": {
+        "variables": {
+            "file": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuFileComments": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001"
+                }
+            ]
+        }
+    },
+    "fairuMultipleFiles": {
+        "variables": {
+            "ids": []
+        },
+        "data": {
+            "fairuMultipleFiles": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name",
+                    "url": "https://example.test/url"
+                }
+            ]
+        }
+    },
+    "fairuFilesTotalSize": {
+        "variables": {
+            "ids": []
+        },
+        "data": {
+            "fairuFilesTotalSize": 1
+        }
+    },
+    "fairuFiles": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "search": "Fixture search",
+            "filter": {}
+        },
+        "data": {
+            "fairuFiles": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuFolder": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "search": "Fixture search",
+            "globalSearch": false,
+            "orderBy": "Fixture orderBy",
+            "orderDirection": "ASC",
+            "onlyFolder": false
+        },
+        "data": {
+            "fairuFolder": {
+                "data": [
+                    {
+                        "__typename": "FairuAsset"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuFolderByPath": {
+        "variables": {
+            "path": "Fixture path"
+        },
+        "data": {
+            "fairuFolderByPath": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuAllFilesFlat": {
+        "variables": {
+            "afterCursor": "Fixture afterCursor",
+            "limit": 1
+        },
+        "data": {
+            "fairuAllFilesFlat": {
+                "__typename": "FairuAllFilesFlatResult"
+            }
+        }
+    },
+    "fairuGallery": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuGallery": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "items": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ]
+            }
+        }
+    },
+    "fairuGalleries": {
+        "variables": {
+            "tenants": [],
+            "page": 1,
+            "perPage": 1,
+            "from": "Fixture from",
+            "until": "Fixture until",
+            "search": "Fixture search",
+            "orderBy": "Fixture orderBy",
+            "orderDirection": "Fixture orderDirection"
+        },
+        "data": {
+            "fairuGalleries": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "items": [
+                            {
+                                "id": "00000000-0000-4000-8000-000000000001",
+                                "name": "Fixture name",
+                                "url": "https://example.test/url"
+                            }
+                        ]
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuCopyrights": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuCopyrights": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuCopyright": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuCopyright": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuTags": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuTags": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuLabels": {
+        "variables": {},
+        "data": {
+            "fairuLabels": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name"
+                }
+            ]
+        }
+    },
+    "fairuTag": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuTag": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuBlueprints": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuBlueprints": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuBlueprint": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "handle": "Fixture handle"
+        },
+        "data": {
+            "fairuBlueprint": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuFieldsets": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuFieldsets": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuFieldset": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "handle": "Fixture handle"
+        },
+        "data": {
+            "fairuFieldset": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuCatalogs": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search",
+            "includeFieldScoped": false
+        },
+        "data": {
+            "fairuCatalogs": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuCatalog": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "handle": "Fixture handle"
+        },
+        "data": {
+            "fairuCatalog": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuFolderBlueprints": {
+        "variables": {
+            "folder": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuFolderBlueprints": [
+                {
+                    "__typename": "FairuAssetBlueprint"
+                }
+            ]
+        }
+    },
+    "fairuFilesByMetadata": {
+        "variables": {
+            "filters": [],
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "folders": [],
+            "includeDescendants": true,
+            "onlyIncomplete": false,
+            "search": "Fixture search",
+            "page": 1,
+            "perPage": 1,
+            "orderBy": "Fixture orderBy",
+            "orderDirection": "ASC"
+        },
+        "data": {
+            "fairuFilesByMetadata": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuMetadataFacets": {
+        "variables": {
+            "filters": [],
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "folders": [],
+            "includeDescendants": true,
+            "onlyIncomplete": false,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuMetadataFacets": [
+                {
+                    "name": "Fixture name"
+                }
+            ]
+        }
+    },
+    "fairuFilesByTag": {
+        "variables": {
+            "tagIds": [],
+            "tagNames": [],
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search",
+            "orderBy": "Fixture orderBy",
+            "orderDirection": "ASC"
+        },
+        "data": {
+            "fairuFilesByTag": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuLicenses": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuLicenses": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuLicense": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuLicense": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuWorkflows": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuWorkflows": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "status": "NONE"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuWorkflow": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuWorkflow": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "NONE"
+            }
+        }
+    },
+    "fairuUsers": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuUsers": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "status": "CREATED"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuUser": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuUser": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "CREATED"
+            }
+        }
+    },
+    "fairuRoles": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuRoles": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuRole": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuRole": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuDisks": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuDisks": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuDisk": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuDisk": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuDiskStatus": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuDiskStatus": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "fairuBackups": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuBackups": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuBackup": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuBackup": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "fairuDmcas": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuDmcas": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "status": "OPEN"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuDmca": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuDmca": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "OPEN"
+            }
+        }
+    },
+    "fairuRakuCredentials": {
+        "variables": {},
+        "data": {
+            "fairuRakuCredentials": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name",
+                    "expires_at": "2026-11-28T12:00:00Z"
+                }
+            ]
+        }
+    },
+    "fairuWebhooks": {
+        "variables": {
+            "page": 1,
+            "perPage": 1
+        },
+        "data": {
+            "fairuWebhooks": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuWebhook": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuWebhook": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "fairuSubTenants": {
+        "variables": {},
+        "data": {
+            "fairuSubTenants": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name"
+                }
+            ]
+        }
+    },
+    "fairuVideoChannels": {
+        "variables": {
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuVideoChannels": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "kind": "Fixture kind"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuPublicRadioStation": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuPublicRadioStation": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url",
+                "radio": {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name",
+                    "status": "Fixture status",
+                    "channel_id": "00000000-0000-4000-8000-000000000001",
+                    "revision": 1,
+                    "program_revision": 1,
+                    "program_update": "Fixture program_update",
+                    "loop": false,
+                    "shuffle": false,
+                    "server_time_ms": "Fixture server_time_ms",
+                    "stream_origin_ms": "Fixture stream_origin_ms",
+                    "position_seconds": 1,
+                    "elapsed_seconds": 1,
+                    "duration_seconds": 1,
+                    "current_index": 1,
+                    "current_title": "Fixture current_title",
+                    "listener_count": 1,
+                    "listener_url": "https://example.test/listener_url",
+                    "share_url": "https://example.test/share_url",
+                    "state_url": "https://example.test/state_url",
+                    "stream_url": "https://example.test/stream_url",
+                    "expires_at": "Fixture expires_at",
+                    "items": [
+                        {
+                            "title": "Fixture title",
+                            "duration_seconds": 1,
+                            "episode_id": "00000000-0000-4000-8000-000000000001",
+                            "kind": "Fixture kind",
+                            "artwork_url": "https://example.test/artwork_url",
+                            "offset_seconds": 1
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "fairuVideoChannel": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuVideoChannel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "fairuVideoChannelRadios": {
+        "variables": {
+            "channel": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuVideoChannelRadios": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name",
+                    "status": "Fixture status",
+                    "channel_id": "00000000-0000-4000-8000-000000000001",
+                    "revision": 1,
+                    "program_revision": 1,
+                    "program_update": "Fixture program_update",
+                    "loop": false,
+                    "shuffle": false,
+                    "server_time_ms": "Fixture server_time_ms",
+                    "stream_origin_ms": "Fixture stream_origin_ms",
+                    "position_seconds": 1,
+                    "elapsed_seconds": 1,
+                    "duration_seconds": 1,
+                    "current_index": 1,
+                    "current_title": "Fixture current_title",
+                    "listener_count": 1,
+                    "listener_url": "https://example.test/listener_url",
+                    "share_url": "https://example.test/share_url",
+                    "state_url": "https://example.test/state_url",
+                    "stream_url": "https://example.test/stream_url",
+                    "expires_at": "Fixture expires_at",
+                    "items": [
+                        {
+                            "title": "Fixture title",
+                            "duration_seconds": 1,
+                            "episode_id": "00000000-0000-4000-8000-000000000001",
+                            "kind": "Fixture kind",
+                            "artwork_url": "https://example.test/artwork_url",
+                            "offset_seconds": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "fairuVideoChannelRadio": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuVideoChannelRadio": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "Fixture status",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "program_revision": 1,
+                "program_update": "Fixture program_update",
+                "loop": false,
+                "shuffle": false,
+                "server_time_ms": "Fixture server_time_ms",
+                "stream_origin_ms": "Fixture stream_origin_ms",
+                "position_seconds": 1,
+                "elapsed_seconds": 1,
+                "duration_seconds": 1,
+                "current_index": 1,
+                "current_title": "Fixture current_title",
+                "listener_count": 1,
+                "listener_url": "https://example.test/listener_url",
+                "share_url": "https://example.test/share_url",
+                "state_url": "https://example.test/state_url",
+                "stream_url": "https://example.test/stream_url",
+                "expires_at": "Fixture expires_at",
+                "items": [
+                    {
+                        "title": "Fixture title",
+                        "duration_seconds": 1,
+                        "episode_id": "00000000-0000-4000-8000-000000000001",
+                        "kind": "Fixture kind",
+                        "artwork_url": "https://example.test/artwork_url",
+                        "offset_seconds": 1
+                    }
+                ]
+            }
+        }
+    },
+    "fairuPublicVideoChannelRadio": {
+        "variables": {
+            "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "data": {
+            "fairuPublicVideoChannelRadio": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "Fixture status",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "program_revision": 1,
+                "program_update": "Fixture program_update",
+                "loop": false,
+                "shuffle": false,
+                "server_time_ms": "Fixture server_time_ms",
+                "stream_origin_ms": "Fixture stream_origin_ms",
+                "position_seconds": 1,
+                "elapsed_seconds": 1,
+                "duration_seconds": 1,
+                "current_index": 1,
+                "current_title": "Fixture current_title",
+                "listener_count": 1,
+                "listener_url": "https://example.test/listener_url",
+                "share_url": "https://example.test/share_url",
+                "state_url": "https://example.test/state_url",
+                "stream_url": "https://example.test/stream_url",
+                "expires_at": "Fixture expires_at",
+                "items": [
+                    {
+                        "title": "Fixture title",
+                        "duration_seconds": 1,
+                        "episode_id": "00000000-0000-4000-8000-000000000001",
+                        "kind": "Fixture kind",
+                        "artwork_url": "https://example.test/artwork_url",
+                        "offset_seconds": 1
+                    }
+                ]
+            }
+        }
+    },
+    "fairuVideoChannelBySlug": {
+        "variables": {
+            "slug": "Fixture slug"
+        },
+        "data": {
+            "fairuVideoChannelBySlug": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "fairuVideoChannelSchedule": {
+        "variables": {
+            "from": "2026-11-28T12:00:00Z",
+            "to": "2026-11-28T12:00:00Z",
+            "limit": 1
+        },
+        "data": {
+            "fairuVideoChannelSchedule": [
+                {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "title": "Fixture title"
+                }
+            ]
+        }
+    },
+    "fairuPublicVideoChannel": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "fairuPublicVideoChannel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "fairuPublicVideoChannels": {
+        "variables": {
+            "tenant": "00000000-0000-4000-8000-000000000001",
+            "page": 1,
+            "perPage": 1,
+            "search": "Fixture search"
+        },
+        "data": {
+            "fairuPublicVideoChannels": {
+                "data": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "kind": "Fixture kind"
+                    }
+                ],
+                "paginatorInfo": {
+                    "count": 1,
+                    "total": 1,
+                    "currentPage": 1,
+                    "lastPage": 1,
+                    "perPage": 1,
+                    "hasMorePages": false
+                }
+            }
+        }
+    },
+    "fairuPublicVideoChannelBySlug": {
+        "variables": {
+            "tenant": "00000000-0000-4000-8000-000000000001",
+            "slug": "Fixture slug"
+        },
+        "data": {
+            "fairuPublicVideoChannelBySlug": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "_entities": {
+        "variables": {
+            "representations": []
+        },
+        "data": {
+            "_entities": [
+                {
+                    "__typename": "FairuAsset"
+                }
+            ]
+        }
+    },
+    "_service": {
+        "variables": {},
+        "data": {
+            "_service": {
+                "__typename": "_Service"
+            }
+        }
+    },
+    "createFairuTenant": {
+        "variables": {
+            "name": "Fixture name"
+        },
+        "data": {
+            "createFairuTenant": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuTenant": {
+        "variables": {
+            "name": "Fixture name",
+            "force_license": false,
+            "use_ai": false,
+            "use_ai_onupload": false,
+            "avatar_id": "00000000-0000-4000-8000-000000000001",
+            "fallback_image_id": "00000000-0000-4000-8000-000000000001",
+            "fallback_image_blocked_id": "00000000-0000-4000-8000-000000000001",
+            "ai_language": "Fixture ai_language",
+            "ai_nsfw": false,
+            "ai_blur_faces": false,
+            "force_file_alt": false,
+            "force_file_description": false,
+            "force_file_caption": false,
+            "force_file_copyright": false,
+            "force_file_policy": false,
+            "block_files_with_error": false,
+            "custom_domain": "Fixture custom_domain",
+            "hide_dotfiles": false
+        },
+        "data": {
+            "updateFairuTenant": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "createFairuUploadLink": {
+        "variables": {
+            "type": "STANDARD",
+            "download_url": "https://example.test/download_url",
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "filename": "Fixture filename",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "fileSize": 1,
+            "alt": "Fixture alt",
+            "caption": "Fixture caption",
+            "description": "Fixture description",
+            "focal_point": "Fixture focal_point",
+            "copyright": "Fixture copyright"
+        },
+        "data": {
+            "createFairuUploadLink": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "initFairuMultipartUpload": {
+        "variables": {
+            "filename": "Fixture filename",
+            "folder": "00000000-0000-4000-8000-000000000001",
+            "fileSize": 1,
+            "contentType": "Fixture contentType",
+            "alt": "Fixture alt",
+            "caption": "Fixture caption",
+            "description": "Fixture description",
+            "copyright": "Fixture copyright"
+        },
+        "data": {
+            "initFairuMultipartUpload": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "getFairuMultipartPartUrl": {
+        "variables": {
+            "fileId": "00000000-0000-4000-8000-000000000001",
+            "uploadId": "Fixture uploadId",
+            "partNumber": 1
+        },
+        "data": {
+            "getFairuMultipartPartUrl": {
+                "__typename": "FairuMultipartPart"
+            }
+        }
+    },
+    "completeFairuMultipartUpload": {
+        "variables": {
+            "fileId": "00000000-0000-4000-8000-000000000001",
+            "uploadId": "Fixture uploadId",
+            "parts": []
+        },
+        "data": {
+            "completeFairuMultipartUpload": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "abortFairuMultipartUpload": {
+        "variables": {
+            "fileId": "00000000-0000-4000-8000-000000000001",
+            "uploadId": "Fixture uploadId"
+        },
+        "data": {
+            "abortFairuMultipartUpload": false
+        }
+    },
+    "createFairuGallery": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuGallery": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "items": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ]
+            }
+        }
+    },
+    "updateFairuGallery": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuGallery": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "items": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Fixture name",
+                        "url": "https://example.test/url"
+                    }
+                ]
+            }
+        }
+    },
+    "deleteFairuGallery": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuGallery": false
+        }
+    },
+    "createFairuGalleryShareLink": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "createFairuGalleryShareLink": "Fixture createFairuGalleryShareLink"
+        }
+    },
+    "createFairuSubTenant": {
+        "variables": {
+            "name": "Fixture name"
+        },
+        "data": {
+            "createFairuSubTenant": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "detachFairuSubTenant": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "detachFairuSubTenant": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuSubTenant": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuSubTenant": false
+        }
+    },
+    "createFairuDisk": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuDisk": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuDisk": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuDisk": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuDisk": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuDisk": false
+        }
+    },
+    "createFairuBackup": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuBackup": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuBackup": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuBackup": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuBackup": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuBackup": false
+        }
+    },
+    "createFairuRole": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuRole": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuRole": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuRole": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuRole": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuRole": false
+        }
+    },
+    "inviteFairuUser": {
+        "variables": {
+            "email": "Fixture email",
+            "role": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "inviteFairuUser": false
+        }
+    },
+    "deleteFairuUser": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuUser": false
+        }
+    },
+    "createFairuWorkflow": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuWorkflow": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "NONE"
+            }
+        }
+    },
+    "updateFairuWorkflow": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuWorkflow": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "NONE"
+            }
+        }
+    },
+    "deleteFairuWorkflow": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuWorkflow": false
+        }
+    },
+    "createFairuWebhook": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuWebhook": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "updateFairuWebhook": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuWebhook": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "deleteFairuWebhooks": {
+        "variables": {
+            "ids": []
+        },
+        "data": {
+            "deleteFairuWebhooks": false
+        }
+    },
+    "updateFairuFile": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuFile": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "archiveFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "archiveFairuFile": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "deleteFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuFile": false
+        }
+    },
+    "blockFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "blockFairuFile": false
+        }
+    },
+    "unblockFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "unblockFairuFile": false
+        }
+    },
+    "renameFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Fixture name"
+        },
+        "data": {
+            "renameFairuFile": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "moveFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "parent": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "moveFairuFile": false
+        }
+    },
+    "moveFairuFolder": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "parent": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "moveFairuFolder": false
+        }
+    },
+    "duplicateFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "parent": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "duplicateFairuFile": false
+        }
+    },
+    "redownloadFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "redownloadFairuFile": false
+        }
+    },
+    "replaceFairuFile": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "replaceFairuFile": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "createFairuFolder": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuFolder": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuFolder": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuFolder": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuFolder": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuFolder": false
+        }
+    },
+    "renameFairuFolder": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Fixture name"
+        },
+        "data": {
+            "renameFairuFolder": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "createFairuFolderFTP": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "createFairuFolderFTP": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "createFairuCopyright": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuCopyright": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuCopyright": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuCopyright": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuCopyright": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "deleteAssets": false,
+            "deleteLicenses": false
+        },
+        "data": {
+            "deleteFairuCopyright": false
+        }
+    },
+    "createFairuTag": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuTag": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuTag": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuTag": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuTag": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuTag": false
+        }
+    },
+    "createFairuLabel": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuLabel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuLabel": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuLabel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuLabel": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuLabel": false
+        }
+    },
+    "createFairuBlueprint": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuBlueprint": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuBlueprint": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuBlueprint": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuBlueprint": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuBlueprint": false
+        }
+    },
+    "createFairuFieldset": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuFieldset": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuFieldset": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuFieldset": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuFieldset": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuFieldset": false
+        }
+    },
+    "createFairuField": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuField": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuField": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuField": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuField": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuField": false
+        }
+    },
+    "createFairuCatalog": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuCatalog": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuCatalog": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuCatalog": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "promoteFairuCatalog": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "promoteFairuCatalog": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "syncFairuCatalog": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "syncFairuCatalog": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuCatalog": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuCatalog": false
+        }
+    },
+    "createFairuCatalogEntry": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuCatalogEntry": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "updateFairuCatalogEntry": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuCatalogEntry": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "deleteFairuCatalogEntry": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "force": false
+        },
+        "data": {
+            "deleteFairuCatalogEntry": false
+        }
+    },
+    "updateFairuFilesMetadata": {
+        "variables": {
+            "ids": [],
+            "metadata": []
+        },
+        "data": {
+            "updateFairuFilesMetadata": 1
+        }
+    },
+    "setFairuWatermark": {
+        "variables": {
+            "ids": [],
+            "value": false
+        },
+        "data": {
+            "setFairuWatermark": 1
+        }
+    },
+    "createFairuLicense": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuLicense": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "updateFairuLicense": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "updateFairuLicense": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "deleteFairuLicense": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "deleteAssets": false
+        },
+        "data": {
+            "deleteFairuLicense": false
+        }
+    },
+    "createFairuPdfSignatureRequest": {
+        "variables": {
+            "data": {}
+        },
+        "data": {
+            "createFairuPdfSignatureRequest": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "status": "CREATED"
+            }
+        }
+    },
+    "startFairuPdfSignatureRequest": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "startFairuPdfSignatureRequest": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "status": "CREATED"
+            }
+        }
+    },
+    "cancelFairuPdfSignatureRequest": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "cancelFairuPdfSignatureRequest": false
+        }
+    },
+    "createFairuDmcaComplain": {
+        "variables": {
+            "data": {
+                "url": "https://example.test/url",
+                "name": "Fixture name",
+                "email": "Fixture email"
+            }
+        },
+        "data": {
+            "createFairuDmcaComplain": false
+        }
+    },
+    "updateFairuDmcaComplain": {
+        "variables": {
+            "data": {
+                "id": "00000000-0000-4000-8000-000000000001"
+            }
+        },
+        "data": {
+            "updateFairuDmcaComplain": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "OPEN"
+            }
+        }
+    },
+    "createFairuFileAccessSignature": {
+        "variables": {
+            "ids": [],
+            "valid_for_minutes": 1
+        },
+        "data": {
+            "createFairuFileAccessSignature": [
+                {
+                    "expires_at": "Fixture expires_at"
+                }
+            ]
+        }
+    },
+    "setFairuFileVisibility": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "private": false
+        },
+        "data": {
+            "setFairuFileVisibility": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url"
+            }
+        }
+    },
+    "createFairuRakuCredential": {
+        "variables": {
+            "name": "Fixture name",
+            "bucket": "Fixture bucket",
+            "permissions": []
+        },
+        "data": {
+            "createFairuRakuCredential": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "revokeFairuRakuCredential": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "revokeFairuRakuCredential": false
+        }
+    },
+    "deleteFairuRakuCredential": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuRakuCredential": false
+        }
+    },
+    "createFairuFolderUploadShareLink": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "expires_in": "ONE_HOUR",
+            "name": "Fixture name"
+        },
+        "data": {
+            "createFairuFolderUploadShareLink": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "url": "https://example.test/url",
+                "expires_at": "Fixture expires_at"
+            }
+        }
+    },
+    "fairuFileUrlByPath": {
+        "variables": {
+            "tenant": "00000000-0000-4000-8000-000000000001",
+            "path": "Fixture path",
+            "width": 1,
+            "height": 1,
+            "focal_point": "Fixture focal_point",
+            "withStoredFocalPoint": false,
+            "quality": 1,
+            "version": "LOW"
+        },
+        "data": {
+            "fairuFileUrlByPath": "Fixture fairuFileUrlByPath"
+        }
+    },
+    "createFairuVideoChannel": {
+        "variables": {
+            "input": {}
+        },
+        "data": {
+            "createFairuVideoChannel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "updateFairuVideoChannel": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "input": {}
+        },
+        "data": {
+            "updateFairuVideoChannel": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "kind": "Fixture kind"
+            }
+        }
+    },
+    "startFairuVideoChannelPlaylist": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "shuffle": false,
+            "seed": "Fixture seed",
+            "loop": true
+        },
+        "data": {
+            "startFairuVideoChannelPlaylist": {
+                "loop": false,
+                "shuffle": false,
+                "server_time_ms": 1,
+                "position_seconds": 1,
+                "elapsed_seconds": 1,
+                "duration_seconds": 1,
+                "current_index": 1,
+                "items": [
+                    {
+                        "duration_seconds": 1,
+                        "offset_seconds": 1
+                    }
+                ]
+            }
+        }
+    },
+    "stopFairuVideoChannelPlaylist": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "stopFairuVideoChannelPlaylist": false
+        }
+    },
+    "startFairuVideoChannelRadio": {
+        "variables": {
+            "channel": "00000000-0000-4000-8000-000000000001",
+            "input": {
+                "name": "Fixture name"
+            }
+        },
+        "data": {
+            "startFairuVideoChannelRadio": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "Fixture status",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "program_revision": 1,
+                "program_update": "Fixture program_update",
+                "loop": false,
+                "shuffle": false,
+                "server_time_ms": "Fixture server_time_ms",
+                "stream_origin_ms": "Fixture stream_origin_ms",
+                "position_seconds": 1,
+                "elapsed_seconds": 1,
+                "duration_seconds": 1,
+                "current_index": 1,
+                "current_title": "Fixture current_title",
+                "listener_count": 1,
+                "listener_url": "https://example.test/listener_url",
+                "share_url": "https://example.test/share_url",
+                "state_url": "https://example.test/state_url",
+                "stream_url": "https://example.test/stream_url",
+                "expires_at": "Fixture expires_at",
+                "items": [
+                    {
+                        "title": "Fixture title",
+                        "duration_seconds": 1,
+                        "episode_id": "00000000-0000-4000-8000-000000000001",
+                        "kind": "Fixture kind",
+                        "artwork_url": "https://example.test/artwork_url",
+                        "offset_seconds": 1
+                    }
+                ]
+            }
+        }
+    },
+    "controlFairuVideoChannelRadio": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "command": "PLAY",
+            "revision": 1,
+            "position_seconds": 1
+        },
+        "data": {
+            "controlFairuVideoChannelRadio": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name",
+                "status": "Fixture status",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "program_revision": 1,
+                "program_update": "Fixture program_update",
+                "loop": false,
+                "shuffle": false,
+                "server_time_ms": "Fixture server_time_ms",
+                "stream_origin_ms": "Fixture stream_origin_ms",
+                "position_seconds": 1,
+                "elapsed_seconds": 1,
+                "duration_seconds": 1,
+                "current_index": 1,
+                "current_title": "Fixture current_title",
+                "listener_count": 1,
+                "listener_url": "https://example.test/listener_url",
+                "share_url": "https://example.test/share_url",
+                "state_url": "https://example.test/state_url",
+                "stream_url": "https://example.test/stream_url",
+                "expires_at": "Fixture expires_at",
+                "items": [
+                    {
+                        "title": "Fixture title",
+                        "duration_seconds": 1,
+                        "episode_id": "00000000-0000-4000-8000-000000000001",
+                        "kind": "Fixture kind",
+                        "artwork_url": "https://example.test/artwork_url",
+                        "offset_seconds": 1
+                    }
+                ]
+            }
+        }
+    },
+    "syncFairuVideoChannelFiles": {
+        "variables": {
+            "channel": "00000000-0000-4000-8000-000000000001",
+            "limit": 50
+        },
+        "data": {
+            "syncFairuVideoChannelFiles": 1
+        }
+    },
+    "updateFairuVideoChannelEpisode": {
+        "variables": {
+            "channel": "00000000-0000-4000-8000-000000000001",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "input": {
+                "title": "Fixture title"
+            }
+        },
+        "data": {
+            "updateFairuVideoChannelEpisode": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "title": "Fixture title"
+            }
+        }
+    },
+    "deleteFairuVideoChannel": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "deleteFairuVideoChannel": false
+        }
+    },
+    "createFairuVideoChannelSeason": {
+        "variables": {
+            "channel": "00000000-0000-4000-8000-000000000001",
+            "input": {
+                "name": "Fixture name"
+            }
+        },
+        "data": {
+            "createFairuVideoChannelSeason": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "name": "Fixture name"
+            }
+        }
+    },
+    "createFairuVideoChannelEpisode": {
+        "variables": {
+            "season": "00000000-0000-4000-8000-000000000001",
+            "input": {
+                "title": "Fixture title",
+                "file_id": "00000000-0000-4000-8000-000000000001"
+            }
+        },
+        "data": {
+            "createFairuVideoChannelEpisode": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "title": "Fixture title"
+            }
+        }
+    },
+    "importFairuPodcast": {
+        "variables": {
+            "url": "https://example.test/url"
+        },
+        "data": {
+            "importFairuPodcast": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "status": "Fixture status",
+                "message": "Fixture message",
+                "channel_id": "00000000-0000-4000-8000-000000000001"
+            }
+        }
+    },
+    "purgeFairuCache": {
+        "variables": {
+            "ids": []
+        },
+        "data": {
+            "purgeFairuCache": {
+                "__typename": "FairuCachePurgeResult"
+            }
+        }
+    }
+}
