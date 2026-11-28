@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use GraphQL\GraphQL;
 use GraphQL\Language\Parser;
 use GraphQL\Type\Schema;
 use GraphQL\Utils\BuildSchema;
@@ -165,3 +166,10 @@ it('retries incomplete read transfers without retrying a mutation', function (?i
     }
     expect($history)->toHaveCount($expected);
 })->with([[null, 'query', 2], [200, 'query', 2], [403, 'query', 1], [null, 'mutate', 1], [200, 'mutate', 1]]);
+
+it('can read basic metadata of an asset larger than the GraphQL integer size field', function () {
+    $id = '00000000-0000-4000-8000-000000000001';
+    $result = GraphQL::executeQuery(sdkApiSchema(), ApiOperations::document('fairuFile', ['id']), ['fairuFile' => ['id' => $id, 'name' => 'large.mp4', 'mime' => 'video/mp4', 'url' => 'https://example.test/large.mp4', 'size' => 3221225472]], variableValues: ['id' => $id])->toArray();
+    expect($result)->not->toHaveKey('errors')
+        ->and($result['data']['fairuFile'])->toMatchArray(['id' => $id, 'name' => 'large.mp4']);
+});

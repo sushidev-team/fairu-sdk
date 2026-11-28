@@ -60,7 +60,7 @@ final class OperationCatalog
     array (
       0 => 'id',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'fairuFileByPath' =>
   array (
@@ -75,7 +75,7 @@ final class OperationCatalog
     array (
       0 => 'path',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'fairuFileByFingerprint' =>
   array (
@@ -90,7 +90,7 @@ final class OperationCatalog
     array (
       0 => 'fingerprint',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'fairuSearch' =>
   array (
@@ -111,7 +111,7 @@ final class OperationCatalog
     array (
       0 => 'search',
     ),
-    'selection' => '{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename id mime name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
   'fairuFileComments' =>
   array (
@@ -140,7 +140,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'fairuFilesTotalSize' =>
   array (
@@ -173,7 +173,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename id mime name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
   'fairuFolder' =>
   array (
@@ -239,7 +239,7 @@ final class OperationCatalog
     array (
       0 => 'id',
     ),
-    'selection' => '{ __typename id name items { __typename id mime size name url } }',
+    'selection' => '{ __typename id name items { __typename id mime name url } }',
   ),
   'fairuGalleries' =>
   array (
@@ -261,7 +261,7 @@ final class OperationCatalog
     array (
       0 => 'tenants',
     ),
-    'selection' => '{ __typename data { __typename id name items { __typename id mime size name url } } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename id name items { __typename id mime name url } } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
   'fairuCopyrights' =>
   array (
@@ -465,7 +465,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename id mime name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
   'fairuMetadataFacets' =>
   array (
@@ -504,7 +504,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename id mime name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
   'fairuLicenses' =>
   array (
@@ -1162,7 +1162,7 @@ final class OperationCatalog
     array (
       0 => 'data',
     ),
-    'selection' => '{ __typename id name items { __typename id mime size name url } }',
+    'selection' => '{ __typename id name items { __typename id mime name url } }',
   ),
   'updateFairuGallery' =>
   array (
@@ -1177,7 +1177,7 @@ final class OperationCatalog
     array (
       0 => 'data',
     ),
-    'selection' => '{ __typename id name items { __typename id mime size name url } }',
+    'selection' => '{ __typename id name items { __typename id mime name url } }',
   ),
   'deleteFairuGallery' =>
   array (
@@ -1524,7 +1524,7 @@ final class OperationCatalog
     array (
       0 => 'data',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'archiveFairuFile' =>
   array (
@@ -1539,7 +1539,7 @@ final class OperationCatalog
     array (
       0 => 'id',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'deleteFairuFile' =>
   array (
@@ -1601,7 +1601,7 @@ final class OperationCatalog
       0 => 'id',
       1 => 'name',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'moveFairuFile' =>
   array (
@@ -2336,7 +2336,7 @@ final class OperationCatalog
       0 => 'id',
       1 => 'private',
     ),
-    'selection' => '{ __typename id mime size name url }',
+    'selection' => '{ __typename id mime name url }',
   ),
   'createFairuRakuCredential' =>
   array (
