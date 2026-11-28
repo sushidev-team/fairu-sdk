@@ -37,7 +37,7 @@ $selection = function (Type $type, int $depth = 0) use (&$selection): string {
     if (! $type instanceof ObjectType && ! $type instanceof InterfaceType) {
         return '';
     }
-    $preferred = explode(' ', 'id file_id signature mime size name title status url success message count total currentPage lastPage perPage hasMorePages channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at episode_id kind artwork_url offset_seconds');
+    $preferred = explode(' ', 'id file_id signature mime name title status url success message count total currentPage lastPage perPage hasMorePages channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at episode_id kind artwork_url offset_seconds');
     $hasRequired = fn ($field): bool => count(array_filter($field->args, fn ($arg) => $arg->getType() instanceof NonNull && ! $arg->defaultValueExists())) > 0;
     $fields = ['__typename'];
     foreach ($preferred as $name) {
