@@ -60,7 +60,7 @@ return [
 
 ## Current API and radio
 
-`$client->api()` provides every query and mutation in the versioned schema (166 roots), alongside the existing resource helpers. Field/argument names are checked against the catalog and values remain GraphQL variables. Permissions and tenant isolation are enforced by Fairu.
+`$client->api()` provides every query and mutation in the versioned schema (167 roots), alongside the existing resource helpers. Field/argument names are checked against the catalog and values remain GraphQL variables. Permissions and tenant isolation are enforced by Fairu.
 
 ```php
 $public = new \SushiDev\Fairu\FairuClient('https://fairu.app', null);
@@ -83,7 +83,7 @@ The schema includes [fairu-app #728](https://github.com/sushidev-team/fairu-app/
 
 `tests/fixtures/api.json` contains synthetic variables and responses for every operation. The contract tests use Guzzle's `MockHandler`, validate all generated documents and predefined fragments against the schema, and never contact production. Fixtures are test data, not a public fake-client mode.
 
-Run `composer schema:sync -- /path/to/schema.graphql` to regenerate the catalog and fixtures offline. Then update the schema provenance and run `composer test`. GraphQL validation is a development dependency only.
+Run `composer schema:sync -- /path/to/schema.graphql /path/to/source-info.json` to regenerate the catalog and fixtures offline. The metadata must include `source_repository` and a full `source_commit`; counts are derived automatically. Then run `composer test`. GraphQL validation is a development dependency only.
 
 ## Important: UUIDs
 
@@ -718,3 +718,7 @@ composer test
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+Schema refreshes are staged and validated before publishing artifacts. A failed refresh preserves the previous consistent snapshot. Identical query/mutation field names use qualified keys (`query.field` / `mutation.field`) instead of overwriting each other. Default provisioning selections retain one-time credentials; public channel reads include effective episode advertising plans.
+
+Queued podcast imports can be read through `fairuPodcastImport(id:)` with channel-read permission in the same workspace; other-workspace and missing IDs both return null. Total-file-size results use a numeric scalar that supports sums beyond the GraphQL 32-bit integer range. Both depend on the matching #728 backend release.

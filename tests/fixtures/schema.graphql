@@ -47,7 +47,7 @@ type Query {
   fairuMultipleFiles(ids: [ID!]): [FairuAsset]
 
   "Calculate total size in bytes for a list of file IDs (max 2000)"
-  fairuFilesTotalSize(ids: [ID!]!): Int!
+  fairuFilesTotalSize(ids: [ID!]!): Float!
 
   "Get only the files for a folder"
   fairuFiles(page: Int, perPage: Int, folder: ID, search: String, filter: FairuFolderFilter): FairuAssetList
@@ -212,6 +212,9 @@ type Query {
 
   "A published radio station by channel ID. Read-only; never creates or starts a session."
   fairuPublicRadioStation(id: ID!): FairuRadioStation
+
+  "Read a podcast import of this workspace. Requires channel read permission; missing and foreign IDs both return null."
+  fairuPodcastImport(id: ID!): FairuPodcastImport
 
   fairuVideoChannel(id: ID!): FairuVideoChannel
 
@@ -937,7 +940,7 @@ type Mutation {
   
   Answers with the import, not with the channel. The feed belongs to somebody
   else's server, so the work is queued and this returns as soon as it is —
-  read the import again for `status`, and for `message` when that is `failed`.
+  query `fairuPodcastImport(id: ...)` for `status`, and for `message` when that is `failed`.
   """
   importFairuPodcast(url: String!): FairuPodcastImport
 
@@ -2129,7 +2132,7 @@ input FairuCatalogDTO {
   handle: String
   entries: [FairuCatalogEntryInput!]
 
-  "Set to URL together with sourceUrl to make this catalog a mirror of something else."
+  "Set to URL together with source_url to make this catalog a mirror of something else."
   source_type: FairuCatalogSourceType
   source_url: String
 
@@ -2544,7 +2547,7 @@ type FairuVideoChannel {
   slug: String
 
   """
-  What the channel is: `video` or `audio`.
+  What the channel is: `video`, `audio` or `radio`.
   
   A podcast is heard rather than watched, and the difference is not cosmetic —
   it decides which player renders. A client building its own surface has to be

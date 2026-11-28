@@ -1,9 +1,9 @@
 {
-  "source_repository": "sushidev-team/fairu-app",
-  "source_commit": "0e2de2f02d2d582257767c923f3710c2c74e4660",
-  "source_pr": 728,
-  "operations": 166,
-  "queries": 63,
-  "mutations": 103,
-  "note": "Schema snapshot includes the radio/channel API from PR #728; production requires a matching server release."
+    "source_repository": "sushidev-team/fairu-app",
+    "source_commit": "d35cba8af93c3cabc2ecab1125f6ab11a4eb5eaa",
+    "source_pr": 728,
+    "note": "Radio/channel API plus authorized podcast import status and widened file-size totals; requires a matching server release.",
+    "operations": 167,
+    "queries": 64,
+    "mutations": 103
 }

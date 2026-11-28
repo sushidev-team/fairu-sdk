@@ -2,6 +2,7 @@
     "fairuHealthCheck": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuHealthCheck": {
                 "__typename": "FairuHealthStatus"
             }
@@ -10,6 +11,7 @@
     "fairuSupportedDomains": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuSupportedDomains": [
                 "Fixture fairuSupportedDomains"
             ]
@@ -18,7 +20,9 @@
     "fairuTenant": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuTenant": {
+                "__typename": "FairuTenant",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -29,8 +33,12 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuFile": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -41,8 +49,12 @@
             "path": "Fixture path"
         },
         "data": {
+            "__typename": "Query",
             "fairuFileByPath": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -53,8 +65,12 @@
             "fingerprint": "Fixture fingerprint"
         },
         "data": {
+            "__typename": "Query",
             "fairuFileByFingerprint": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -71,15 +87,21 @@
             "orderDirection": "ASC"
         },
         "data": {
+            "__typename": "Query",
             "fairuSearch": {
+                "__typename": "FairuAssetList",
                 "data": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -95,9 +117,12 @@
             "file": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuFileComments": [
                 {
-                    "id": "00000000-0000-4000-8000-000000000001"
+                    "__typename": "FairuFileComment",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "file_id": "00000000-0000-4000-8000-000000000001"
                 }
             ]
         }
@@ -107,9 +132,13 @@
             "ids": []
         },
         "data": {
+            "__typename": "Query",
             "fairuMultipleFiles": [
                 {
+                    "__typename": "FairuAsset",
                     "id": "00000000-0000-4000-8000-000000000001",
+                    "mime": "Fixture mime",
+                    "size": 1,
                     "name": "Fixture name",
                     "url": "https://example.test/url"
                 }
@@ -121,6 +150,7 @@
             "ids": []
         },
         "data": {
+            "__typename": "Query",
             "fairuFilesTotalSize": 1
         }
     },
@@ -133,15 +163,21 @@
             "filter": {}
         },
         "data": {
+            "__typename": "Query",
             "fairuFiles": {
+                "__typename": "FairuAssetList",
                 "data": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -164,13 +200,16 @@
             "onlyFolder": false
         },
         "data": {
+            "__typename": "Query",
             "fairuFolder": {
+                "__typename": "FairuFolderList",
                 "data": [
                     {
                         "__typename": "FairuAsset"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -186,7 +225,9 @@
             "path": "Fixture path"
         },
         "data": {
+            "__typename": "Query",
             "fairuFolderByPath": {
+                "__typename": "FairuFolder",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -198,6 +239,7 @@
             "limit": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuAllFilesFlat": {
                 "__typename": "FairuAllFilesFlatResult"
             }
@@ -208,12 +250,17 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuGallery": {
+                "__typename": "FairuGallery",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "items": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
@@ -233,14 +280,20 @@
             "orderDirection": "Fixture orderDirection"
         },
         "data": {
+            "__typename": "Query",
             "fairuGalleries": {
+                "__typename": "FairuGalleryList",
                 "data": [
                     {
+                        "__typename": "FairuGallery",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "items": [
                             {
+                                "__typename": "FairuAsset",
                                 "id": "00000000-0000-4000-8000-000000000001",
+                                "mime": "Fixture mime",
+                                "size": 1,
                                 "name": "Fixture name",
                                 "url": "https://example.test/url"
                             }
@@ -248,6 +301,7 @@
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -264,14 +318,18 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuCopyrights": {
+                "__typename": "FairuCopyrightList",
                 "data": [
                     {
+                        "__typename": "FairuCopyright",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -287,7 +345,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuCopyright": {
+                "__typename": "FairuCopyright",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -300,14 +360,18 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuTags": {
+                "__typename": "FairuTagList",
                 "data": [
                     {
+                        "__typename": "FairuTag",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -321,8 +385,10 @@
     "fairuLabels": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuLabels": [
                 {
+                    "__typename": "FairuLabel",
                     "id": "00000000-0000-4000-8000-000000000001",
                     "name": "Fixture name"
                 }
@@ -334,7 +400,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuTag": {
+                "__typename": "FairuTag",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -347,14 +415,18 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuBlueprints": {
+                "__typename": "FairuBlueprintList",
                 "data": [
                     {
+                        "__typename": "FairuBlueprint",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -371,7 +443,9 @@
             "handle": "Fixture handle"
         },
         "data": {
+            "__typename": "Query",
             "fairuBlueprint": {
+                "__typename": "FairuBlueprint",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -384,14 +458,18 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuFieldsets": {
+                "__typename": "FairuFieldsetList",
                 "data": [
                     {
+                        "__typename": "FairuFieldset",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -408,7 +486,9 @@
             "handle": "Fixture handle"
         },
         "data": {
+            "__typename": "Query",
             "fairuFieldset": {
+                "__typename": "FairuFieldset",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -422,14 +502,18 @@
             "includeFieldScoped": false
         },
         "data": {
+            "__typename": "Query",
             "fairuCatalogs": {
+                "__typename": "FairuCatalogList",
                 "data": [
                     {
+                        "__typename": "FairuCatalog",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -446,7 +530,9 @@
             "handle": "Fixture handle"
         },
         "data": {
+            "__typename": "Query",
             "fairuCatalog": {
+                "__typename": "FairuCatalog",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -457,6 +543,7 @@
             "folder": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuFolderBlueprints": [
                 {
                     "__typename": "FairuAssetBlueprint"
@@ -478,15 +565,21 @@
             "orderDirection": "ASC"
         },
         "data": {
+            "__typename": "Query",
             "fairuFilesByMetadata": {
+                "__typename": "FairuAssetList",
                 "data": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -507,8 +600,10 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuMetadataFacets": [
                 {
+                    "__typename": "FairuMetadataFacet",
                     "name": "Fixture name"
                 }
             ]
@@ -525,15 +620,21 @@
             "orderDirection": "ASC"
         },
         "data": {
+            "__typename": "Query",
             "fairuFilesByTag": {
+                "__typename": "FairuAssetList",
                 "data": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -550,14 +651,18 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuLicenses": {
+                "__typename": "FairuLicenseList",
                 "data": [
                     {
+                        "__typename": "FairuLicense",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -573,7 +678,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuLicense": {
+                "__typename": "FairuLicense",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -585,15 +692,19 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuWorkflows": {
+                "__typename": "FairuWorkflowList",
                 "data": [
                     {
+                        "__typename": "FairuWorkflow",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "status": "NONE"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -609,7 +720,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuWorkflow": {
+                "__typename": "FairuWorkflow",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "NONE"
@@ -622,15 +735,19 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuUsers": {
+                "__typename": "FairuUserList",
                 "data": [
                     {
+                        "__typename": "FairuUser",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "status": "CREATED"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -646,7 +763,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuUser": {
+                "__typename": "FairuUser",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "CREATED"
@@ -659,14 +778,18 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuRoles": {
+                "__typename": "FairuRoleList",
                 "data": [
                     {
+                        "__typename": "FairuRole",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -682,7 +805,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuRole": {
+                "__typename": "FairuRole",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -694,14 +819,18 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuDisks": {
+                "__typename": "FairuDiskList",
                 "data": [
                     {
+                        "__typename": "FairuDisk",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -717,7 +846,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuDisk": {
+                "__typename": "FairuDisk",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -728,7 +859,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuDiskStatus": {
+                "__typename": "FairuDiskStatus",
                 "id": "00000000-0000-4000-8000-000000000001"
             }
         }
@@ -739,14 +872,18 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuBackups": {
+                "__typename": "FairuBackupList",
                 "data": [
                     {
+                        "__typename": "FairuBackup",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -762,7 +899,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuBackup": {
+                "__typename": "FairuBackup",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -774,15 +913,19 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuDmcas": {
+                "__typename": "FairuDmcaList",
                 "data": [
                     {
+                        "__typename": "FairuDmca",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "status": "OPEN"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -798,7 +941,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuDmca": {
+                "__typename": "FairuDmca",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "OPEN"
@@ -808,11 +953,13 @@
     "fairuRakuCredentials": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuRakuCredentials": [
                 {
+                    "__typename": "FairuRakuCredential",
                     "id": "00000000-0000-4000-8000-000000000001",
                     "name": "Fixture name",
-                    "expires_at": "2026-11-28T12:00:00Z"
+                    "expires_at": "2026-11-28 12:00:00"
                 }
             ]
         }
@@ -823,15 +970,19 @@
             "perPage": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuWebhooks": {
+                "__typename": "FairuWebhookList",
                 "data": [
                     {
+                        "__typename": "FairuWebhook",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -847,7 +998,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuWebhook": {
+                "__typename": "FairuWebhook",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "url": "https://example.test/url"
@@ -857,8 +1010,10 @@
     "fairuSubTenants": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "fairuSubTenants": [
                 {
+                    "__typename": "FairuTenant",
                     "id": "00000000-0000-4000-8000-000000000001",
                     "name": "Fixture name"
                 }
@@ -872,15 +1027,19 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannels": {
+                "__typename": "FairuVideoChannelList",
                 "data": [
                     {
+                        "__typename": "FairuVideoChannel",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "kind": "Fixture kind"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -896,26 +1055,43 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuPublicRadioStation": {
+                "__typename": "FairuRadioStation",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
+                "description": "Fixture description",
                 "url": "https://example.test/url",
+                "website": "Fixture website",
+                "logo": "Fixture logo",
+                "cover": "Fixture cover",
+                "accent": "Fixture accent",
+                "publicDesign": {
+                    "__typename": "FairuChannelPublicDesign",
+                    "background": "Fixture background",
+                    "surface": "Fixture surface",
+                    "accent": "Fixture accent",
+                    "border": "Fixture border",
+                    "border_width": 1,
+                    "radius": 1
+                },
                 "radio": {
+                    "__typename": "FairuVideoChannelRadio",
                     "id": "00000000-0000-4000-8000-000000000001",
-                    "name": "Fixture name",
-                    "status": "Fixture status",
                     "channel_id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Fixture name",
+                    "status": "playing",
                     "revision": 1,
                     "program_revision": 1,
-                    "program_update": "Fixture program_update",
+                    "program_update": null,
                     "loop": false,
                     "shuffle": false,
-                    "server_time_ms": "Fixture server_time_ms",
-                    "stream_origin_ms": "Fixture stream_origin_ms",
-                    "position_seconds": 1,
-                    "elapsed_seconds": 1,
-                    "duration_seconds": 1,
-                    "current_index": 1,
+                    "server_time_ms": "1795867200000",
+                    "stream_origin_ms": "1795867200000",
+                    "position_seconds": 0,
+                    "elapsed_seconds": 0,
+                    "duration_seconds": 120,
+                    "current_index": 0,
                     "current_title": "Fixture current_title",
                     "listener_count": 1,
                     "listener_url": "https://example.test/listener_url",
@@ -925,15 +1101,39 @@
                     "expires_at": "Fixture expires_at",
                     "items": [
                         {
-                            "title": "Fixture title",
-                            "duration_seconds": 1,
+                            "__typename": "FairuRadioTrack",
                             "episode_id": "00000000-0000-4000-8000-000000000001",
-                            "kind": "Fixture kind",
+                            "kind": "music",
+                            "title": "Fixture title",
                             "artwork_url": "https://example.test/artwork_url",
-                            "offset_seconds": 1
+                            "offset_seconds": 0,
+                            "duration_seconds": 120
                         }
                     ]
                 }
+            }
+        }
+    },
+    "fairuPodcastImport": {
+        "variables": {
+            "id": "00000000-0000-4000-8000-000000000001"
+        },
+        "data": {
+            "__typename": "Query",
+            "fairuPodcastImport": {
+                "__typename": "FairuPodcastImport",
+                "id": "00000000-0000-4000-8000-000000000001",
+                "status": "Fixture status",
+                "source_url": "https://example.test/source_url",
+                "feed_url": "https://example.test/feed_url",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
+                "message": "Fixture message",
+                "episodes_total": 1,
+                "episodes_queued": 1,
+                "episodes_skipped": 1,
+                "episodes_failed": 1,
+                "created_at": "2026-11-28 12:00:00",
+                "updated_at": "2026-11-28 12:00:00"
             }
         }
     },
@@ -942,10 +1142,65 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannel": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "kind": "Fixture kind"
+                "slug": "Fixture slug",
+                "kind": "Fixture kind",
+                "description": "Fixture description",
+                "playlist_enabled": false,
+                "playlist_shuffle": false,
+                "auto_sync": false,
+                "auto_import_files": false,
+                "radio_settings": {},
+                "ad_clips": {},
+                "episodes": [
+                    {
+                        "__typename": "FairuVideoChannelEpisode",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "title": "Fixture title",
+                        "description": "Fixture description",
+                        "asset": {
+                            "__typename": "FairuAsset",
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "name": "Fixture name",
+                            "mime": "Fixture mime",
+                            "url": "https://example.test/url"
+                        },
+                        "cover_image": {
+                            "__typename": "FairuAsset",
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "url": "https://example.test/url"
+                        },
+                        "advertising": {
+                            "__typename": "FairuEpisodeAdvertising",
+                            "vmap": "https://example.test/ads/fixture.xml",
+                            "preRoll": "https://example.test/ads/fixture.xml",
+                            "midRolls": [
+                                {
+                                    "__typename": "FairuEpisodeAdTag",
+                                    "at": 1,
+                                    "tagUrl": "https://example.test/ads/fixture.xml"
+                                }
+                            ],
+                            "clips": [
+                                {
+                                    "__typename": "FairuResolvedAdClip",
+                                    "id": "00000000-0000-4000-8000-000000000001",
+                                    "title": "Fixture title",
+                                    "src": "https://example.test/media/fixture.mp3",
+                                    "position": "pre",
+                                    "time": 1,
+                                    "duration": 1,
+                                    "skip_after": 1,
+                                    "click_url": "https://example.test/click_url"
+                                }
+                            ]
+                        }
+                    }
+                ]
             }
         }
     },
@@ -954,23 +1209,25 @@
             "channel": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannelRadios": [
                 {
+                    "__typename": "FairuVideoChannelRadio",
                     "id": "00000000-0000-4000-8000-000000000001",
                     "name": "Fixture name",
-                    "status": "Fixture status",
+                    "status": "playing",
                     "channel_id": "00000000-0000-4000-8000-000000000001",
                     "revision": 1,
                     "program_revision": 1,
-                    "program_update": "Fixture program_update",
+                    "program_update": null,
                     "loop": false,
                     "shuffle": false,
-                    "server_time_ms": "Fixture server_time_ms",
-                    "stream_origin_ms": "Fixture stream_origin_ms",
-                    "position_seconds": 1,
-                    "elapsed_seconds": 1,
-                    "duration_seconds": 1,
-                    "current_index": 1,
+                    "server_time_ms": "1795867200000",
+                    "stream_origin_ms": "1795867200000",
+                    "position_seconds": 0,
+                    "elapsed_seconds": 0,
+                    "duration_seconds": 120,
+                    "current_index": 0,
                     "current_title": "Fixture current_title",
                     "listener_count": 1,
                     "listener_url": "https://example.test/listener_url",
@@ -980,12 +1237,13 @@
                     "expires_at": "Fixture expires_at",
                     "items": [
                         {
+                            "__typename": "FairuRadioTrack",
                             "title": "Fixture title",
-                            "duration_seconds": 1,
+                            "duration_seconds": 120,
                             "episode_id": "00000000-0000-4000-8000-000000000001",
-                            "kind": "Fixture kind",
+                            "kind": "music",
                             "artwork_url": "https://example.test/artwork_url",
-                            "offset_seconds": 1
+                            "offset_seconds": 0
                         }
                     ]
                 }
@@ -997,22 +1255,24 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannelRadio": {
+                "__typename": "FairuVideoChannelRadio",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "status": "Fixture status",
+                "status": "playing",
                 "channel_id": "00000000-0000-4000-8000-000000000001",
                 "revision": 1,
                 "program_revision": 1,
-                "program_update": "Fixture program_update",
+                "program_update": null,
                 "loop": false,
                 "shuffle": false,
-                "server_time_ms": "Fixture server_time_ms",
-                "stream_origin_ms": "Fixture stream_origin_ms",
-                "position_seconds": 1,
-                "elapsed_seconds": 1,
-                "duration_seconds": 1,
-                "current_index": 1,
+                "server_time_ms": "1795867200000",
+                "stream_origin_ms": "1795867200000",
+                "position_seconds": 0,
+                "elapsed_seconds": 0,
+                "duration_seconds": 120,
+                "current_index": 0,
                 "current_title": "Fixture current_title",
                 "listener_count": 1,
                 "listener_url": "https://example.test/listener_url",
@@ -1022,12 +1282,13 @@
                 "expires_at": "Fixture expires_at",
                 "items": [
                     {
+                        "__typename": "FairuRadioTrack",
                         "title": "Fixture title",
-                        "duration_seconds": 1,
+                        "duration_seconds": 120,
                         "episode_id": "00000000-0000-4000-8000-000000000001",
-                        "kind": "Fixture kind",
+                        "kind": "music",
                         "artwork_url": "https://example.test/artwork_url",
-                        "offset_seconds": 1
+                        "offset_seconds": 0
                     }
                 ]
             }
@@ -1038,22 +1299,24 @@
             "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
         },
         "data": {
+            "__typename": "Query",
             "fairuPublicVideoChannelRadio": {
+                "__typename": "FairuVideoChannelRadio",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "status": "Fixture status",
+                "status": "playing",
                 "channel_id": "00000000-0000-4000-8000-000000000001",
                 "revision": 1,
                 "program_revision": 1,
-                "program_update": "Fixture program_update",
+                "program_update": null,
                 "loop": false,
                 "shuffle": false,
-                "server_time_ms": "Fixture server_time_ms",
-                "stream_origin_ms": "Fixture stream_origin_ms",
-                "position_seconds": 1,
-                "elapsed_seconds": 1,
-                "duration_seconds": 1,
-                "current_index": 1,
+                "server_time_ms": "1795867200000",
+                "stream_origin_ms": "1795867200000",
+                "position_seconds": 0,
+                "elapsed_seconds": 0,
+                "duration_seconds": 120,
+                "current_index": 0,
                 "current_title": "Fixture current_title",
                 "listener_count": 1,
                 "listener_url": "https://example.test/listener_url",
@@ -1063,12 +1326,13 @@
                 "expires_at": "Fixture expires_at",
                 "items": [
                     {
+                        "__typename": "FairuRadioTrack",
                         "title": "Fixture title",
-                        "duration_seconds": 1,
+                        "duration_seconds": 120,
                         "episode_id": "00000000-0000-4000-8000-000000000001",
-                        "kind": "Fixture kind",
+                        "kind": "music",
                         "artwork_url": "https://example.test/artwork_url",
-                        "offset_seconds": 1
+                        "offset_seconds": 0
                     }
                 ]
             }
@@ -1079,7 +1343,9 @@
             "slug": "Fixture slug"
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannelBySlug": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "kind": "Fixture kind"
@@ -1088,13 +1354,15 @@
     },
     "fairuVideoChannelSchedule": {
         "variables": {
-            "from": "2026-11-28T12:00:00Z",
-            "to": "2026-11-28T12:00:00Z",
+            "from": "2026-11-28 12:00:00",
+            "to": "2026-11-28 12:00:00",
             "limit": 1
         },
         "data": {
+            "__typename": "Query",
             "fairuVideoChannelSchedule": [
                 {
+                    "__typename": "FairuVideoChannelScheduleEntry",
                     "id": "00000000-0000-4000-8000-000000000001",
                     "title": "Fixture title"
                 }
@@ -1106,10 +1374,64 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Query",
             "fairuPublicVideoChannel": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "kind": "Fixture kind"
+                "slug": "Fixture slug",
+                "kind": "Fixture kind",
+                "description": "Fixture description",
+                "cover_image": {
+                    "__typename": "FairuAsset",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "url": "https://example.test/url"
+                },
+                "episodes": [
+                    {
+                        "__typename": "FairuVideoChannelEpisode",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "title": "Fixture title",
+                        "description": "Fixture description",
+                        "asset": {
+                            "__typename": "FairuAsset",
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "name": "Fixture name",
+                            "mime": "Fixture mime",
+                            "url": "https://example.test/url"
+                        },
+                        "cover_image": {
+                            "__typename": "FairuAsset",
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "url": "https://example.test/url"
+                        },
+                        "advertising": {
+                            "__typename": "FairuEpisodeAdvertising",
+                            "vmap": "https://example.test/ads/fixture.xml",
+                            "preRoll": "https://example.test/ads/fixture.xml",
+                            "midRolls": [
+                                {
+                                    "__typename": "FairuEpisodeAdTag",
+                                    "at": 1,
+                                    "tagUrl": "https://example.test/ads/fixture.xml"
+                                }
+                            ],
+                            "clips": [
+                                {
+                                    "__typename": "FairuResolvedAdClip",
+                                    "id": "00000000-0000-4000-8000-000000000001",
+                                    "title": "Fixture title",
+                                    "src": "https://example.test/media/fixture.mp3",
+                                    "position": "pre",
+                                    "time": 1,
+                                    "duration": 1,
+                                    "skip_after": 1,
+                                    "click_url": "https://example.test/click_url"
+                                }
+                            ]
+                        }
+                    }
+                ]
             }
         }
     },
@@ -1121,15 +1443,19 @@
             "search": "Fixture search"
         },
         "data": {
+            "__typename": "Query",
             "fairuPublicVideoChannels": {
+                "__typename": "FairuVideoChannelList",
                 "data": [
                     {
+                        "__typename": "FairuVideoChannel",
                         "id": "00000000-0000-4000-8000-000000000001",
                         "name": "Fixture name",
                         "kind": "Fixture kind"
                     }
                 ],
                 "paginatorInfo": {
+                    "__typename": "DefaultPaginator",
                     "count": 1,
                     "total": 1,
                     "currentPage": 1,
@@ -1146,7 +1472,9 @@
             "slug": "Fixture slug"
         },
         "data": {
+            "__typename": "Query",
             "fairuPublicVideoChannelBySlug": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "kind": "Fixture kind"
@@ -1158,6 +1486,7 @@
             "representations": []
         },
         "data": {
+            "__typename": "Query",
             "_entities": [
                 {
                     "__typename": "FairuAsset"
@@ -1168,6 +1497,7 @@
     "_service": {
         "variables": {},
         "data": {
+            "__typename": "Query",
             "_service": {
                 "__typename": "_Service"
             }
@@ -1178,9 +1508,12 @@
             "name": "Fixture name"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuTenant": {
+                "__typename": "FairuTenantCreationResult",
                 "id": "00000000-0000-4000-8000-000000000001",
-                "name": "Fixture name"
+                "name": "Fixture name",
+                "api_key": "Fixture api_key"
             }
         }
     },
@@ -1206,7 +1539,9 @@
             "hide_dotfiles": false
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuTenant": {
+                "__typename": "FairuTenant",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1227,8 +1562,11 @@
             "copyright": "Fixture copyright"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuUploadLink": {
-                "id": "00000000-0000-4000-8000-000000000001"
+                "__typename": "FairuUploadLink",
+                "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime"
             }
         }
     },
@@ -1244,7 +1582,9 @@
             "copyright": "Fixture copyright"
         },
         "data": {
+            "__typename": "Mutation",
             "initFairuMultipartUpload": {
+                "__typename": "FairuMultipartUploadInit",
                 "id": "00000000-0000-4000-8000-000000000001"
             }
         }
@@ -1256,6 +1596,7 @@
             "partNumber": 1
         },
         "data": {
+            "__typename": "Mutation",
             "getFairuMultipartPartUrl": {
                 "__typename": "FairuMultipartPart"
             }
@@ -1268,8 +1609,11 @@
             "parts": []
         },
         "data": {
+            "__typename": "Mutation",
             "completeFairuMultipartUpload": {
-                "id": "00000000-0000-4000-8000-000000000001"
+                "__typename": "FairuUploadLink",
+                "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime"
             }
         }
     },
@@ -1279,6 +1623,7 @@
             "uploadId": "Fixture uploadId"
         },
         "data": {
+            "__typename": "Mutation",
             "abortFairuMultipartUpload": false
         }
     },
@@ -1287,12 +1632,17 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuGallery": {
+                "__typename": "FairuGallery",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "items": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
@@ -1305,12 +1655,17 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuGallery": {
+                "__typename": "FairuGallery",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "items": [
                     {
+                        "__typename": "FairuAsset",
                         "id": "00000000-0000-4000-8000-000000000001",
+                        "mime": "Fixture mime",
+                        "size": 1,
                         "name": "Fixture name",
                         "url": "https://example.test/url"
                     }
@@ -1323,6 +1678,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuGallery": false
         }
     },
@@ -1331,6 +1687,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuGalleryShareLink": "Fixture createFairuGalleryShareLink"
         }
     },
@@ -1339,9 +1696,12 @@
             "name": "Fixture name"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuSubTenant": {
+                "__typename": "FairuTenantCreationResult",
                 "id": "00000000-0000-4000-8000-000000000001",
-                "name": "Fixture name"
+                "name": "Fixture name",
+                "api_key": "Fixture api_key"
             }
         }
     },
@@ -1350,7 +1710,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "detachFairuSubTenant": {
+                "__typename": "FairuTenant",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1361,7 +1723,8 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
-            "deleteFairuSubTenant": false
+            "__typename": "Mutation",
+            "deleteFairuSubTenant": true
         }
     },
     "createFairuDisk": {
@@ -1369,7 +1732,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuDisk": {
+                "__typename": "FairuDisk",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1380,7 +1745,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuDisk": {
+                "__typename": "FairuDisk",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1391,6 +1758,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuDisk": false
         }
     },
@@ -1399,7 +1767,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuBackup": {
+                "__typename": "FairuBackup",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1410,7 +1780,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuBackup": {
+                "__typename": "FairuBackup",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1421,6 +1793,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuBackup": false
         }
     },
@@ -1429,7 +1802,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuRole": {
+                "__typename": "FairuRole",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1440,7 +1815,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuRole": {
+                "__typename": "FairuRole",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1451,6 +1828,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuRole": false
         }
     },
@@ -1460,6 +1838,7 @@
             "role": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "inviteFairuUser": false
         }
     },
@@ -1468,6 +1847,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuUser": false
         }
     },
@@ -1476,7 +1856,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuWorkflow": {
+                "__typename": "FairuWorkflow",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "NONE"
@@ -1488,7 +1870,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuWorkflow": {
+                "__typename": "FairuWorkflow",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "NONE"
@@ -1500,6 +1884,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuWorkflow": false
         }
     },
@@ -1508,7 +1893,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuWebhook": {
+                "__typename": "FairuWebhook",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "url": "https://example.test/url"
@@ -1520,7 +1907,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuWebhook": {
+                "__typename": "FairuWebhook",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "url": "https://example.test/url"
@@ -1532,6 +1921,7 @@
             "ids": []
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuWebhooks": false
         }
     },
@@ -1540,8 +1930,12 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuFile": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -1552,8 +1946,12 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "archiveFairuFile": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -1564,6 +1962,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuFile": false
         }
     },
@@ -1572,6 +1971,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "blockFairuFile": false
         }
     },
@@ -1580,6 +1980,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "unblockFairuFile": false
         }
     },
@@ -1589,8 +1990,12 @@
             "name": "Fixture name"
         },
         "data": {
+            "__typename": "Mutation",
             "renameFairuFile": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -1602,6 +2007,7 @@
             "parent": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "moveFairuFile": false
         }
     },
@@ -1611,6 +2017,7 @@
             "parent": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "moveFairuFolder": false
         }
     },
@@ -1620,6 +2027,7 @@
             "parent": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "duplicateFairuFile": false
         }
     },
@@ -1628,6 +2036,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "redownloadFairuFile": false
         }
     },
@@ -1636,8 +2045,11 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "replaceFairuFile": {
-                "id": "00000000-0000-4000-8000-000000000001"
+                "__typename": "FairuUploadLink",
+                "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime"
             }
         }
     },
@@ -1646,7 +2058,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuFolder": {
+                "__typename": "FairuFolder",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1657,7 +2071,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuFolder": {
+                "__typename": "FairuFolder",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1668,6 +2084,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuFolder": false
         }
     },
@@ -1677,7 +2094,9 @@
             "name": "Fixture name"
         },
         "data": {
+            "__typename": "Mutation",
             "renameFairuFolder": {
+                "__typename": "FairuFolder",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1688,7 +2107,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuFolderFTP": {
+                "__typename": "FairuDisk",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1699,7 +2120,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuCopyright": {
+                "__typename": "FairuCopyright",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1710,7 +2133,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuCopyright": {
+                "__typename": "FairuCopyright",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1723,6 +2148,7 @@
             "deleteLicenses": false
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuCopyright": false
         }
     },
@@ -1731,7 +2157,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuTag": {
+                "__typename": "FairuTag",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1742,7 +2170,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuTag": {
+                "__typename": "FairuTag",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1753,6 +2183,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuTag": false
         }
     },
@@ -1761,7 +2192,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuLabel": {
+                "__typename": "FairuLabel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1772,7 +2205,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuLabel": {
+                "__typename": "FairuLabel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1783,6 +2218,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuLabel": false
         }
     },
@@ -1791,7 +2227,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuBlueprint": {
+                "__typename": "FairuBlueprint",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1802,7 +2240,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuBlueprint": {
+                "__typename": "FairuBlueprint",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1813,6 +2253,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuBlueprint": false
         }
     },
@@ -1821,7 +2262,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuFieldset": {
+                "__typename": "FairuFieldset",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1832,7 +2275,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuFieldset": {
+                "__typename": "FairuFieldset",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1843,6 +2288,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuFieldset": false
         }
     },
@@ -1851,7 +2297,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuField": {
+                "__typename": "FairuField",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1862,7 +2310,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuField": {
+                "__typename": "FairuField",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1873,6 +2323,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuField": false
         }
     },
@@ -1881,7 +2332,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuCatalog": {
+                "__typename": "FairuCatalog",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1892,7 +2345,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuCatalog": {
+                "__typename": "FairuCatalog",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1903,7 +2358,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "promoteFairuCatalog": {
+                "__typename": "FairuCatalog",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1914,7 +2371,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "syncFairuCatalog": {
+                "__typename": "FairuCatalog",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1925,6 +2384,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuCatalog": false
         }
     },
@@ -1933,7 +2393,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuCatalogEntry": {
+                "__typename": "FairuCatalogEntry",
                 "id": "00000000-0000-4000-8000-000000000001"
             }
         }
@@ -1943,7 +2405,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuCatalogEntry": {
+                "__typename": "FairuCatalogEntry",
                 "id": "00000000-0000-4000-8000-000000000001"
             }
         }
@@ -1954,6 +2418,7 @@
             "force": false
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuCatalogEntry": false
         }
     },
@@ -1963,6 +2428,7 @@
             "metadata": []
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuFilesMetadata": 1
         }
     },
@@ -1972,6 +2438,7 @@
             "value": false
         },
         "data": {
+            "__typename": "Mutation",
             "setFairuWatermark": 1
         }
     },
@@ -1980,7 +2447,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuLicense": {
+                "__typename": "FairuLicense",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -1991,7 +2460,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuLicense": {
+                "__typename": "FairuLicense",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -2003,6 +2474,7 @@
             "deleteAssets": false
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuLicense": false
         }
     },
@@ -2011,7 +2483,9 @@
             "data": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuPdfSignatureRequest": {
+                "__typename": "FairuFilePdfSignatureRequest",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "status": "CREATED"
             }
@@ -2022,7 +2496,9 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "startFairuPdfSignatureRequest": {
+                "__typename": "FairuFilePdfSignatureRequest",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "status": "CREATED"
             }
@@ -2033,6 +2509,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "cancelFairuPdfSignatureRequest": false
         }
     },
@@ -2045,6 +2522,7 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuDmcaComplain": false
         }
     },
@@ -2055,7 +2533,9 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuDmcaComplain": {
+                "__typename": "FairuDmca",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "status": "OPEN"
@@ -2068,8 +2548,12 @@
             "valid_for_minutes": 1
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuFileAccessSignature": [
                 {
+                    "__typename": "FairuFileAccessSignature",
+                    "file_id": "00000000-0000-4000-8000-000000000001",
+                    "signature": "Fixture signature",
                     "expires_at": "Fixture expires_at"
                 }
             ]
@@ -2081,8 +2565,12 @@
             "private": false
         },
         "data": {
+            "__typename": "Mutation",
             "setFairuFileVisibility": {
+                "__typename": "FairuAsset",
                 "id": "00000000-0000-4000-8000-000000000001",
+                "mime": "Fixture mime",
+                "size": 1,
                 "name": "Fixture name",
                 "url": "https://example.test/url"
             }
@@ -2095,9 +2583,17 @@
             "permissions": []
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuRakuCredential": {
+                "__typename": "FairuRakuCredentialWithSecret",
                 "id": "00000000-0000-4000-8000-000000000001",
-                "name": "Fixture name"
+                "name": "Fixture name",
+                "access_key_id": "Fixture access_key_id",
+                "secret_access_key": "Fixture secret_access_key",
+                "bucket": "Fixture bucket",
+                "permissions": [
+                    "Fixture permissions"
+                ]
             }
         }
     },
@@ -2106,6 +2602,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "revokeFairuRakuCredential": false
         }
     },
@@ -2114,6 +2611,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuRakuCredential": false
         }
     },
@@ -2124,7 +2622,9 @@
             "name": "Fixture name"
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuFolderUploadShareLink": {
+                "__typename": "FairuFolderUploadShareLink",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "url": "https://example.test/url",
@@ -2144,6 +2644,7 @@
             "version": "LOW"
         },
         "data": {
+            "__typename": "Mutation",
             "fairuFileUrlByPath": "Fixture fairuFileUrlByPath"
         }
     },
@@ -2152,7 +2653,9 @@
             "input": {}
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuVideoChannel": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "kind": "Fixture kind"
@@ -2165,7 +2668,9 @@
             "input": {}
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuVideoChannel": {
+                "__typename": "FairuVideoChannel",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
                 "kind": "Fixture kind"
@@ -2180,18 +2685,21 @@
             "loop": true
         },
         "data": {
+            "__typename": "Mutation",
             "startFairuVideoChannelPlaylist": {
+                "__typename": "FairuVideoChannelPlayback",
                 "loop": false,
                 "shuffle": false,
-                "server_time_ms": 1,
-                "position_seconds": 1,
-                "elapsed_seconds": 1,
-                "duration_seconds": 1,
-                "current_index": 1,
+                "server_time_ms": 1795867200000,
+                "position_seconds": 0,
+                "elapsed_seconds": 0,
+                "duration_seconds": 120,
+                "current_index": 0,
                 "items": [
                     {
-                        "duration_seconds": 1,
-                        "offset_seconds": 1
+                        "__typename": "FairuVideoChannelPlaylistItem",
+                        "duration_seconds": 120,
+                        "offset_seconds": 0
                     }
                 ]
             }
@@ -2202,6 +2710,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "stopFairuVideoChannelPlaylist": false
         }
     },
@@ -2213,22 +2722,24 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "startFairuVideoChannelRadio": {
+                "__typename": "FairuVideoChannelRadio",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "status": "Fixture status",
+                "status": "playing",
                 "channel_id": "00000000-0000-4000-8000-000000000001",
                 "revision": 1,
                 "program_revision": 1,
-                "program_update": "Fixture program_update",
+                "program_update": null,
                 "loop": false,
                 "shuffle": false,
-                "server_time_ms": "Fixture server_time_ms",
-                "stream_origin_ms": "Fixture stream_origin_ms",
-                "position_seconds": 1,
-                "elapsed_seconds": 1,
-                "duration_seconds": 1,
-                "current_index": 1,
+                "server_time_ms": "1795867200000",
+                "stream_origin_ms": "1795867200000",
+                "position_seconds": 0,
+                "elapsed_seconds": 0,
+                "duration_seconds": 120,
+                "current_index": 0,
                 "current_title": "Fixture current_title",
                 "listener_count": 1,
                 "listener_url": "https://example.test/listener_url",
@@ -2238,12 +2749,13 @@
                 "expires_at": "Fixture expires_at",
                 "items": [
                     {
+                        "__typename": "FairuRadioTrack",
                         "title": "Fixture title",
-                        "duration_seconds": 1,
+                        "duration_seconds": 120,
                         "episode_id": "00000000-0000-4000-8000-000000000001",
-                        "kind": "Fixture kind",
+                        "kind": "music",
                         "artwork_url": "https://example.test/artwork_url",
-                        "offset_seconds": 1
+                        "offset_seconds": 0
                     }
                 ]
             }
@@ -2254,25 +2766,27 @@
             "id": "00000000-0000-4000-8000-000000000001",
             "command": "PLAY",
             "revision": 1,
-            "position_seconds": 1
+            "position_seconds": 0
         },
         "data": {
+            "__typename": "Mutation",
             "controlFairuVideoChannelRadio": {
+                "__typename": "FairuVideoChannelRadio",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name",
-                "status": "Fixture status",
+                "status": "playing",
                 "channel_id": "00000000-0000-4000-8000-000000000001",
                 "revision": 1,
                 "program_revision": 1,
-                "program_update": "Fixture program_update",
+                "program_update": null,
                 "loop": false,
                 "shuffle": false,
-                "server_time_ms": "Fixture server_time_ms",
-                "stream_origin_ms": "Fixture stream_origin_ms",
-                "position_seconds": 1,
-                "elapsed_seconds": 1,
-                "duration_seconds": 1,
-                "current_index": 1,
+                "server_time_ms": "1795867200000",
+                "stream_origin_ms": "1795867200000",
+                "position_seconds": 0,
+                "elapsed_seconds": 0,
+                "duration_seconds": 120,
+                "current_index": 0,
                 "current_title": "Fixture current_title",
                 "listener_count": 1,
                 "listener_url": "https://example.test/listener_url",
@@ -2282,12 +2796,13 @@
                 "expires_at": "Fixture expires_at",
                 "items": [
                     {
+                        "__typename": "FairuRadioTrack",
                         "title": "Fixture title",
-                        "duration_seconds": 1,
+                        "duration_seconds": 120,
                         "episode_id": "00000000-0000-4000-8000-000000000001",
-                        "kind": "Fixture kind",
+                        "kind": "music",
                         "artwork_url": "https://example.test/artwork_url",
-                        "offset_seconds": 1
+                        "offset_seconds": 0
                     }
                 ]
             }
@@ -2299,6 +2814,7 @@
             "limit": 50
         },
         "data": {
+            "__typename": "Mutation",
             "syncFairuVideoChannelFiles": 1
         }
     },
@@ -2311,7 +2827,9 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "updateFairuVideoChannelEpisode": {
+                "__typename": "FairuVideoChannelEpisode",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "title": "Fixture title"
             }
@@ -2322,6 +2840,7 @@
             "id": "00000000-0000-4000-8000-000000000001"
         },
         "data": {
+            "__typename": "Mutation",
             "deleteFairuVideoChannel": false
         }
     },
@@ -2333,7 +2852,9 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuVideoChannelSeason": {
+                "__typename": "FairuVideoChannelSeason",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "name": "Fixture name"
             }
@@ -2348,7 +2869,9 @@
             }
         },
         "data": {
+            "__typename": "Mutation",
             "createFairuVideoChannelEpisode": {
+                "__typename": "FairuVideoChannelEpisode",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "title": "Fixture title"
             }
@@ -2359,11 +2882,21 @@
             "url": "https://example.test/url"
         },
         "data": {
+            "__typename": "Mutation",
             "importFairuPodcast": {
+                "__typename": "FairuPodcastImport",
                 "id": "00000000-0000-4000-8000-000000000001",
                 "status": "Fixture status",
+                "source_url": "https://example.test/source_url",
+                "feed_url": "https://example.test/feed_url",
+                "channel_id": "00000000-0000-4000-8000-000000000001",
                 "message": "Fixture message",
-                "channel_id": "00000000-0000-4000-8000-000000000001"
+                "episodes_total": 1,
+                "episodes_queued": 1,
+                "episodes_skipped": 1,
+                "episodes_failed": 1,
+                "created_at": "2026-11-28 12:00:00",
+                "updated_at": "2026-11-28 12:00:00"
             }
         }
     },
@@ -2372,6 +2905,7 @@
             "ids": []
         },
         "data": {
+            "__typename": "Mutation",
             "purgeFairuCache": {
                 "__typename": "FairuCachePurgeResult"
             }

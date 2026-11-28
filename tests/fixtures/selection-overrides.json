@@ -1,0 +1,10 @@
+{
+  "createFairuTenant": "{ __typename id name api_key }",
+  "createFairuSubTenant": "{ __typename id name api_key }",
+  "createFairuRakuCredential": "{ __typename id name access_key_id secret_access_key bucket permissions }",
+  "fairuPublicVideoChannel": "{ __typename id name slug kind description cover_image { __typename id url } episodes { __typename id title description asset { __typename id name mime url } cover_image { __typename id url } advertising { __typename vmap preRoll midRolls { __typename at tagUrl } clips { __typename id title src position time duration skip_after click_url } } } }",
+  "fairuPublicRadioStation": "{ __typename id name description url website logo cover accent publicDesign { __typename background surface accent border border_width radius } radio { __typename id channel_id name status revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename episode_id kind title artwork_url offset_seconds duration_seconds } } }",
+  "fairuVideoChannel": "{ __typename id name slug kind description playlist_enabled playlist_shuffle auto_sync auto_import_files radio_settings ad_clips episodes { __typename id title description asset { __typename id name mime url } cover_image { __typename id url } advertising { __typename vmap preRoll midRolls { __typename at tagUrl } clips { __typename id title src position time duration skip_after click_url } } } }",
+  "fairuPodcastImport": "{ __typename id status source_url feed_url channel_id message episodes_total episodes_queued episodes_skipped episodes_failed created_at updated_at }",
+  "importFairuPodcast": "{ __typename id status source_url feed_url channel_id message episodes_total episodes_queued episodes_skipped episodes_failed created_at updated_at }"
+}

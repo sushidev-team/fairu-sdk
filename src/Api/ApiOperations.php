@@ -20,7 +20,7 @@ final class ApiOperations
             ? $this->client->query($document, $variables)
             : $this->client->mutate($document, $variables);
 
-        return $response[$name] ?? null;
+        return $response[$operation['field']] ?? null;
     }
 
     public static function document(string $name, array $arguments, ?string $selection = null): string
@@ -46,7 +46,7 @@ final class ApiOperations
         $bindings = $bindings === [] ? '' : '('.implode(', ', $bindings).')';
         $selection = $selection ?? $operation['selection'];
 
-        return $operation['kind'].' Api'.ucfirst($name).$definitions.' { '.$name.$bindings.' '.$selection.' }';
+        return $operation['kind'].' '.$operation['operationName'].$definitions.' { __typename '.$operation['field'].$bindings.' '.$selection.' }';
     }
 
     public function publicRadio(string $token): ?array

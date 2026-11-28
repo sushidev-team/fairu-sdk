@@ -8,9 +8,11 @@ use GraphQL\Utils\BuildSchema;
 use GraphQL\Validator\DocumentValidator;
 use GraphQL\Validator\Rules\NoUnusedFragments;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use SushiDev\Fairu\Api\ApiOperations;
 use SushiDev\Fairu\Api\OperationCatalog;
@@ -27,8 +29,8 @@ function sdkApiSchema(): Schema
 dataset('all current Fairu API operations', array_map(fn (string $name): array => [$name], array_keys(OperationCatalog::OPERATIONS)));
 
 it('validates every operation against the current schema and sends its mock payload without losing values', function (string $name) {
-    $fixtures = json_decode(file_get_contents(__DIR__.'/../fixtures/api.json'), true, flags: JSON_THROW_ON_ERROR);
-    $fixture = $fixtures[$name];
+    $fixtureObject = json_decode(file_get_contents(__DIR__.'/../fixtures/api.json'), flags: JSON_THROW_ON_ERROR)->$name;
+    $fixture = ['variables' => get_object_vars($fixtureObject->variables), 'data' => json_decode(json_encode($fixtureObject->data), true)];
     $history = [];
     $stack = HandlerStack::create(new MockHandler([new Response(200, ['Content-Type' => 'application/json'], json_encode(['data' => $fixture['data']], JSON_THROW_ON_ERROR))]));
     $stack->push(Middleware::history($history));
@@ -40,7 +42,8 @@ it('validates every operation against the current schema and sends its mock payl
         ->and($client->api())->toBe($client->api());
     $request = $history[0]['request'];
     $payload = json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR);
-    expect($payload['variables'])->toEqual($fixture['variables'])
+    expect(json_decode((string) $request->getBody())->variables)->toEqual($fixtureObject->variables);
+    expect($payload['variables'])->toEqual(json_decode(json_encode($fixtureObject->variables), true))
         ->and((string) $request->getUri())->toBe('https://example.test/graphql')
         ->and($request->hasHeader('Authorization'))->toBeFalse()
         ->and(DocumentValidator::validate(sdkApiSchema(), Parser::parse($payload['query'])))->toBe([]);
@@ -138,3 +141,27 @@ it('validates every existing query and mutation template against the current sch
 
     return $cases;
 })());
+
+it('preserves one-time provisioning secrets and returns the public episode advertising plan', function () {
+    $fixtures = json_decode(file_get_contents(__DIR__.'/../fixtures/api.json'), true);
+    expect($fixtures['createFairuTenant']['data']['createFairuTenant']['api_key'])->not->toBeEmpty()
+        ->and($fixtures['createFairuSubTenant']['data']['createFairuSubTenant']['api_key'])->not->toBeEmpty()
+        ->and($fixtures['createFairuRakuCredential']['data']['createFairuRakuCredential']['secret_access_key'])->not->toBeEmpty()
+        ->and($fixtures['fairuPublicVideoChannel']['data']['fairuPublicVideoChannel']['episodes'][0]['advertising']['clips'][0]['src'])->not->toBeEmpty();
+});
+
+it('retries incomplete read transfers without retrying a mutation', function (?int $status, string $operation, int $expected) {
+    $history = [];
+    $transfer = new RequestException('Synthetic incomplete transfer', new Request('POST', 'https://example.test/graphql'), $status === null ? null : new Response($status), null, ['errno' => 18]);
+    $stack = HandlerStack::create(new MockHandler([$transfer, new Response(200, [], '{"data":{"result":true}}')]));
+    $stack->push(Middleware::history($history));
+    $client = new FairuClient('https://example.test', null, retryConfig: ['times' => 3, 'sleep' => 0]);
+    $property = new ReflectionProperty($client, 'httpClient');
+    $property->setValue($client, new Client([...$property->getValue($client)->getConfig(), 'handler' => $stack]));
+    if ($expected === 2) {
+        expect($client->$operation('query { result }'))->toBe(['result' => true]);
+    } else {
+        expect(fn () => $client->$operation('mutation { result }'))->toThrow(FairuException::class);
+    }
+    expect($history)->toHaveCount($expected);
+})->with([[null, 'query', 2], [200, 'query', 2], [403, 'query', 1], [null, 'mutate', 1], [200, 'mutate', 1]]);

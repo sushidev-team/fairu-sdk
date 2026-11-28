@@ -105,7 +105,7 @@ class FairuClient
                 $response = $this->httpClient->post('', [
                     'json' => [
                         'query' => $operation,
-                        'variables' => $variables,
+                        'variables' => (object) $variables,
                     ],
                 ]);
 
@@ -126,8 +126,9 @@ class FairuClient
                     throw new AuthenticationException('Invalid or missing API token');
                 }
 
+                $transferFailure = in_array($e->getHandlerContext()['errno'] ?? null, [18, 52, 55, 56, 92], true) && ($statusCode === null || $statusCode < 400);
                 $attempt++;
-                if ($attempt >= $maxAttempts || ! in_array($statusCode, [408, 429, 500, 502, 503, 504], true)) {
+                if ($attempt >= $maxAttempts || (! $transferFailure && ! in_array($statusCode, [408, 429, 500, 502, 503, 504], true))) {
                     throw new FairuException(
                         'Request failed after '.$attempt.' attempts: '.$e->getMessage(),
                         $e->getCode(),
