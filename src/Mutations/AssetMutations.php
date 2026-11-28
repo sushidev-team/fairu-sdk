@@ -183,7 +183,7 @@ class AssetMutations extends BaseMutation
         $mutation = <<<'GRAPHQL'
         mutation CreateFairuFileAccessSignature($ids: [ID!]!, $valid_for_minutes: Int) {
             createFairuFileAccessSignature(ids: $ids, valid_for_minutes: $valid_for_minutes) {
-                id
+                id: file_id
                 signature
                 expires_at
             }

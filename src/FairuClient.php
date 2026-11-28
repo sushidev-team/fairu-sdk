@@ -7,6 +7,7 @@ namespace SushiDev\Fairu;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
+use SushiDev\Fairu\Api\ApiOperations;
 use SushiDev\Fairu\Cache\CacheManager;
 use SushiDev\Fairu\Events\MutationExecuted;
 use SushiDev\Fairu\Events\QueryExecuted;
@@ -96,15 +97,15 @@ class FairuClient
     private function execute(string $operation, array $variables, string $type): array
     {
         $attempt = 0;
-        $maxAttempts = $this->retryConfig['times'] ?? 1;
-        $sleepMs = $this->retryConfig['sleep'] ?? 100;
+        $maxAttempts = $type === 'query' ? max(1, (int) ($this->retryConfig['times'] ?? 1)) : 1;
+        $sleepMs = max(0, (int) ($this->retryConfig['sleep'] ?? 100));
 
         while ($attempt < $maxAttempts) {
             try {
                 $response = $this->httpClient->post('', [
                     'json' => [
                         'query' => $operation,
-                        'variables' => $variables,
+                        'variables' => (object) $variables,
                     ],
                 ]);
 
@@ -125,10 +126,11 @@ class FairuClient
                     throw new AuthenticationException('Invalid or missing API token');
                 }
 
+                $transferFailure = in_array($e->getHandlerContext()['errno'] ?? null, [18, 52, 55, 56, 92], true) && ($statusCode === null || $statusCode < 400);
                 $attempt++;
-                if ($attempt >= $maxAttempts) {
+                if ($attempt >= $maxAttempts || (! $transferFailure && ! in_array($statusCode, [408, 429, 500, 502, 503, 504], true))) {
                     throw new FairuException(
-                        'Request failed after '.$maxAttempts.' attempts: '.$e->getMessage(),
+                        'Request failed after '.$attempt.' attempts: '.$e->getMessage(),
                         $e->getCode(),
                         $e
                     );
@@ -164,6 +166,12 @@ class FairuClient
             : new MutationExecuted($operation, $variables, $response);
 
         event($event);
+    }
+
+    /** All schema operations, including channels, radio, advertising and sub-tenants. */
+    public function api(): ApiOperations
+    {
+        return $this->queryInstances['api'] ??= new ApiOperations($this);
     }
 
     // Query accessors
@@ -305,7 +313,7 @@ class FairuClient
 
     public function fragments(): FragmentRegistry
     {
-        return $this->fragmentRegistry ?? new FragmentRegistry();
+        return $this->fragmentRegistry ?? new FragmentRegistry;
     }
 
     public function fileProxy(): FileProxy

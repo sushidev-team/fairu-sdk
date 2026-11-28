@@ -22,8 +22,6 @@ class RakuMutations extends BaseMutation
                 secret_access_key
                 bucket
                 permissions
-                active
-                created_at
             }
         }
         GRAPHQL;
