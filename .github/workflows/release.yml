@@ -1,9 +1,10 @@
-name: Release
+name: release-please
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,10 +12,9 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Release Please
-        uses: googleapis/release-please-action@v4
-        with:
-          release-type: php
+    uses: sushidev-team/workflow-release-please/.github/workflows/release-please.yml@main
+    with:
+      release-type: php
+    secrets:
+      RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
