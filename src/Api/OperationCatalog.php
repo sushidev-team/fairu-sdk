@@ -19,7 +19,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename }',
+    'selection' => '{ __typename healthy }',
   ),
   'fairuSupportedDomains' =>
   array (
@@ -175,6 +175,22 @@ final class OperationCatalog
     ),
     'selection' => '{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
   ),
+  'fairuFilesCursor' =>
+  array (
+    'kind' => 'query',
+    'field' => 'fairuFilesCursor',
+    'operationName' => 'ApiFairuFilesCursor',
+    'args' =>
+    array (
+      'first' => 'Int',
+      'after' => 'String',
+      'folder' => 'ID',
+    ),
+    'required' =>
+    array (
+    ),
+    'selection' => '{ __typename data { __typename id name mime } pageInfo { __typename endCursor hasNextPage } }',
+  ),
   'fairuFolder' =>
   array (
     'kind' => 'query',
@@ -194,7 +210,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename data { __typename } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }',
+    'selection' => '{ __typename data { __typename ... on FairuAsset { id name mime } ... on FairuFolder { id name } } paginatorInfo { __typename total currentPage lastPage hasMorePages } }',
   ),
   'fairuFolderByPath' =>
   array (
@@ -224,7 +240,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename }',
+    'selection' => '{ __typename entries { __typename id name path mime size } nextCursor hasMore }',
   ),
   'fairuGallery' =>
   array (
@@ -442,7 +458,7 @@ final class OperationCatalog
     array (
       0 => 'folder',
     ),
-    'selection' => '{ __typename }',
+    'selection' => '{ __typename blueprint { __typename id handle name } source folder_id }',
   ),
   'fairuFilesByMetadata' =>
   array (
@@ -484,7 +500,7 @@ final class OperationCatalog
     'required' =>
     array (
     ),
-    'selection' => '{ __typename name }',
+    'selection' => '{ __typename handle name type options { __typename value label total } }',
   ),
   'fairuFilesByTag' =>
   array (
@@ -595,6 +611,19 @@ final class OperationCatalog
     ),
     'selection' => '{ __typename id name status }',
   ),
+  'fairuPermissions' =>
+  array (
+    'kind' => 'query',
+    'field' => 'fairuPermissions',
+    'operationName' => 'ApiFairuPermissions',
+    'args' =>
+    array (
+    ),
+    'required' =>
+    array (
+    ),
+    'selection' => '',
+  ),
   'fairuRoles' =>
   array (
     'kind' => 'query',
@@ -668,7 +697,7 @@ final class OperationCatalog
     array (
       0 => 'id',
     ),
-    'selection' => '{ __typename id }',
+    'selection' => '{ __typename id syncing open pending synced failed }',
   ),
   'fairuBackups' =>
   array (
@@ -973,34 +1002,6 @@ final class OperationCatalog
     ),
     'selection' => '{ __typename id name kind }',
   ),
-  '_entities' =>
-  array (
-    'kind' => 'query',
-    'field' => '_entities',
-    'operationName' => 'Api_entities',
-    'args' =>
-    array (
-      'representations' => '[_Any!]!',
-    ),
-    'required' =>
-    array (
-      0 => 'representations',
-    ),
-    'selection' => '{ __typename }',
-  ),
-  '_service' =>
-  array (
-    'kind' => 'query',
-    'field' => '_service',
-    'operationName' => 'Api_service',
-    'args' =>
-    array (
-    ),
-    'required' =>
-    array (
-    ),
-    'selection' => '{ __typename }',
-  ),
   'createFairuTenant' =>
   array (
     'kind' => 'mutation',
@@ -1070,7 +1071,7 @@ final class OperationCatalog
     array (
       0 => 'filename',
     ),
-    'selection' => '{ __typename id mime }',
+    'selection' => '{ __typename id upload_url sync_url mime }',
   ),
   'initFairuMultipartUpload' =>
   array (
@@ -1092,7 +1093,7 @@ final class OperationCatalog
     array (
       0 => 'filename',
     ),
-    'selection' => '{ __typename id }',
+    'selection' => '{ __typename id uploadId partSize totalParts sync_url parts { __typename partNumber uploadUrl } }',
   ),
   'getFairuMultipartPartUrl' =>
   array (
@@ -1111,7 +1112,7 @@ final class OperationCatalog
       1 => 'uploadId',
       2 => 'partNumber',
     ),
-    'selection' => '{ __typename }',
+    'selection' => '{ __typename partNumber uploadUrl }',
   ),
   'completeFairuMultipartUpload' =>
   array (
@@ -1130,7 +1131,7 @@ final class OperationCatalog
       1 => 'uploadId',
       2 => 'parts',
     ),
-    'selection' => '{ __typename id mime }',
+    'selection' => '{ __typename id upload_url sync_url mime }',
   ),
   'abortFairuMultipartUpload' =>
   array (
@@ -2527,6 +2528,23 @@ final class OperationCatalog
     ),
     'selection' => '{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }',
   ),
+  'updateFairuVideoChannelRadio' =>
+  array (
+    'kind' => 'mutation',
+    'field' => 'updateFairuVideoChannelRadio',
+    'operationName' => 'ApiUpdateFairuVideoChannelRadio',
+    'args' =>
+    array (
+      'id' => 'ID!',
+      'crossfade_seconds' => 'Int!',
+    ),
+    'required' =>
+    array (
+      0 => 'id',
+      1 => 'crossfade_seconds',
+    ),
+    'selection' => '{ __typename id channel_id status revision crossfade_seconds }',
+  ),
   'syncFairuVideoChannelFiles' =>
   array (
     'kind' => 'mutation',
@@ -2639,7 +2657,7 @@ final class OperationCatalog
     array (
       0 => 'ids',
     ),
-    'selection' => '{ __typename }',
+    'selection' => '{ __typename queued missing }',
   ),
 );
 }

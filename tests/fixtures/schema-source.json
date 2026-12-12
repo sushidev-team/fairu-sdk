@@ -1,9 +1,8 @@
 {
-    "source_repository": "sushidev-team/fairu-app",
-    "source_commit": "d35cba8af93c3cabc2ecab1125f6ab11a4eb5eaa",
-    "source_pr": 728,
-    "note": "Radio/channel API plus authorized podcast import status and widened file-size totals; requires a matching server release.",
-    "operations": 167,
+    "source_url": "https://api.fairu.app/schema.graphql",
+    "source_sha256": "5bd44368ac5e4cdccbf27c98d0f8daef47a6db5dcfdf1829598eff0360b575dd",
+    "note": "Public SDL with missing federation @key definition supplied and trailing whitespace removed.",
+    "operations": 168,
     "queries": 64,
-    "mutations": 103
+    "mutations": 104
 }
