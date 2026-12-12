@@ -2,6 +2,41 @@
 
 A comprehensive Laravel SDK for the [Fairu](https://fairu.app) GraphQL API with dynamic fragments, caching, and full type support.
 
+## GraphQL quickstart for agents
+
+[PHP & Laravel guide](https://fairu.app/docs/en/integrations/sdks/php) · [Local operation catalog](operations.json) · [Synthetic fixtures](tests/fixtures/api.json)
+
+The development snapshot covers 64 public queries and 104 mutations. The two federation transport fields from older schemas are outside this catalog. Recheck the target server before upgrading. Keep long-lived credentials server-side. The example uses runtime credentials and reads one page.
+
+Pass the host to the constructor. It appends the GraphQL path. In Laravel, inject the configured `FairuClient`. Reuse a client within one workspace and credential scope. It retains the last default document per operation and supplies fresh variable values on every request.
+
+```php
+use SushiDev\Fairu\Api\ApiOperations;
+use SushiDev\Fairu\FairuClient;
+
+$reads = ApiOperations::discover('FilesCursor');
+$client = new FairuClient('https://api.fairu.app', $token);
+$page = $client->api()->execute('fairuFilesCursor', ['first' => 25]);
+$files = $page['data'] ?? [];
+$next = ($page['pageInfo']['hasNextPage'] ?? false)
+    ? $page['pageInfo']['endCursor'] : null;
+```
+
+The result is the field value. Catch `FairuException` for transport and API errors. A third argument accepts an optional selection. Use only reviewed GraphQL selections.
+
+Pass the returned end cursor as `after` only if there is another page. Keep the same folder and stop on a missing or repeated cursor. Start with `fairuFilesCursor` for incremental reads. For an upload, request `createFairuUploadLink`, PUT bytes to the returned URL without the GraphQL authorization header, then use the sync URL if provided. Keep temporary URLs out of logs.
+
+### Offline verification
+
+Run in this checkout after installing dependencies. The benchmark excludes live API latency.
+
+```sh
+vendor/bin/pest
+php scripts/benchmark.php
+```
+
+Regenerate with `php scripts/sync-api.php` after reviewing the schema and source metadata.
+
 ## Requirements
 
 - PHP 8.2+ (PHP 8.3+ for Laravel 13)
@@ -60,7 +95,7 @@ return [
 
 ## Current API and radio
 
-`$client->api()` provides every query and mutation in the versioned schema (167 roots), alongside the existing resource helpers. Field/argument names are checked against the catalog and values remain GraphQL variables. Permissions and tenant isolation are enforced by Fairu.
+`$client->api()` provides every query and mutation in the versioned schema (168 roots), alongside the existing resource helpers. Field/argument names are checked against the catalog and values remain GraphQL variables. Permissions and tenant isolation are enforced by Fairu.
 
 ```php
 $public = new \SushiDev\Fairu\FairuClient('https://fairu.app', null);
@@ -83,7 +118,7 @@ The schema includes [fairu-app #728](https://github.com/sushidev-team/fairu-app/
 
 `tests/fixtures/api.json` contains synthetic variables and responses for every operation. The contract tests use Guzzle's `MockHandler`, validate all generated documents and predefined fragments against the schema, and never contact production. Fixtures are test data, not a public fake-client mode.
 
-Run `composer schema:sync -- /path/to/schema.graphql /path/to/source-info.json` to regenerate the catalog and fixtures offline. The metadata must include `source_repository` and a full `source_commit`; counts are derived automatically. Then run `composer test`. GraphQL validation is a development dependency only.
+Run `composer schema:sync -- /path/to/schema.graphql /path/to/source-info.json` to regenerate the catalog and fixtures offline. Provide `source_url` and `source_sha256` for the public snapshot or `source_repository` and a full `source_commit` for a repository snapshot; counts are derived automatically. Then run `composer test`. GraphQL validation is a development dependency only.
 
 ## Important: UUIDs
 

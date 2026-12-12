@@ -12,10 +12,28 @@ final class ApiOperations
 {
     public function __construct(private readonly FairuClient $client) {}
 
+    /** Filter locally before choosing an operation. Writes must be requested explicitly. */
+    public static function discover(string $term = '', bool $includeMutations = false): array
+    {
+        return array_filter(OperationCatalog::OPERATIONS, static fn (array $op): bool =>
+            ($includeMutations || $op['kind'] === 'query') && stripos($op['field'], $term) !== false);
+    }
+
+    private array $documents = [];
+
     public function execute(string $name, array $variables = [], ?string $selection = null): mixed
     {
         $operation = OperationCatalog::OPERATIONS[$name] ?? throw new InvalidArgumentException('Unknown Fairu operation: '.$name);
-        $document = self::document($name, array_keys($variables), $selection);
+        $arguments = array_keys($variables);
+        // Keep only the most recent signature per field. Never retain values or custom selections.
+        if ($selection === null && ($this->documents[$name][0] ?? null) === $arguments) {
+            $document = $this->documents[$name][1];
+        } else {
+            $document = self::document($name, $arguments, $selection);
+            if ($selection === null) {
+                $this->documents[$name] = [$arguments, $document];
+            }
+        }
         $response = $operation['kind'] === 'query'
             ? $this->client->query($document, $variables)
             : $this->client->mutate($document, $variables);

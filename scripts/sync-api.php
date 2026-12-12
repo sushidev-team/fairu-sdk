@@ -24,8 +24,12 @@ if ($source !== file_get_contents($projectRoot.'/tests/fixtures/schema.graphql')
     throw new RuntimeException('A replacement schema requires a source metadata JSON as the second argument.');
 }
 $provenance = json_decode(file_get_contents($argv[2] ?? $projectRoot.'/tests/fixtures/schema-source.json'), true, flags: JSON_THROW_ON_ERROR);
-if (empty($provenance['source_repository']) || ! preg_match('/^[a-f0-9]{40}$/i', $provenance['source_commit'] ?? '')) {
-    throw new RuntimeException('Source metadata requires source_repository and a full source_commit.');
+$validSource = isset($provenance['source_url'])
+    ? $provenance['source_url'] === 'https://api.fairu.app/schema.graphql'
+        && hash('sha256', $source) === ($provenance['source_sha256'] ?? null)
+    : ! empty($provenance['source_repository']) && preg_match('/^[a-f0-9]{40}$/i', $provenance['source_commit'] ?? '');
+if (! $validSource) {
+    throw new RuntimeException('Provide a repository and commit or a verified Fairu SDL digest.');
 }
 $overrides = json_decode(file_get_contents($projectRoot.'/tests/fixtures/selection-overrides.json'), true, flags: JSON_THROW_ON_ERROR);
 $collisions = array_intersect(array_keys($schema->getQueryType()->getFields()), array_keys($schema->getMutationType()?->getFields() ?? []));
@@ -118,7 +122,14 @@ $output = function (Type $type, $selected, string $name) use (&$output, $scalar,
         return $scalar($type, $name);
     }
     if ($type instanceof UnionType) {
-        return ['__typename' => $schema->getPossibleTypes($type)[0]->name];
+        $concrete = $schema->getPossibleTypes($type)[0];
+        foreach ($selected->selections as $node) {
+            if ($node instanceof GraphQL\Language\AST\InlineFragmentNode && $node->typeCondition->name->value === $concrete->name) {
+                return ['__typename' => $concrete->name] + $output($concrete, $node->selectionSet, $name);
+            }
+        }
+
+        return ['__typename' => $concrete->name];
     }
     $result = [];
     foreach ($selected?->selections ?? [] as $field) {
@@ -161,7 +172,9 @@ foreach (['query' => $schema->getQueryType(), 'mutation' => $schema->getMutation
 $provenance['operations'] = count($catalog);
 $provenance['queries'] = count($schema->getQueryType()->getFields());
 $provenance['mutations'] = count($schema->getMutationType()?->getFields() ?? []);
+$manifest = array_map(fn ($entry) => ['args' => (object) $entry['args']] + $entry, $catalog);
 $artifacts = [
+    'operations.json' => json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n",
     'tests/fixtures/schema.graphql' => $source,
     'tests/fixtures/schema-source.json' => json_encode($provenance, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n",
     'tests/fixtures/api.json' => json_encode($fixtures, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n",

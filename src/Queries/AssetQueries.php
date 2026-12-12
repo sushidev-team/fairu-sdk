@@ -166,7 +166,7 @@ class AssetQueries extends BaseQuery
 
         $result = $this->executeQuery($query, ['ids' => $ids]);
 
-        return $result['fairuFilesTotalSize'] ?? 0;
+        return (int) ($result['fairuFilesTotalSize'] ?? 0);
     }
 
     public function allFlat(?string $afterCursor = null, ?int $limit = null): AllFilesFlatResult

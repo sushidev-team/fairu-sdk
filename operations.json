@@ -1,0 +1,2105 @@
+{
+    "fairuHealthCheck": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuHealthCheck",
+        "operationName": "ApiFairuHealthCheck",
+        "required": [],
+        "selection": "{ __typename healthy }"
+    },
+    "fairuSupportedDomains": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuSupportedDomains",
+        "operationName": "ApiFairuSupportedDomains",
+        "required": [],
+        "selection": ""
+    },
+    "fairuTenant": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuTenant",
+        "operationName": "ApiFairuTenant",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuFile",
+        "operationName": "ApiFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "fairuFileByPath": {
+        "args": {
+            "path": "String!"
+        },
+        "kind": "query",
+        "field": "fairuFileByPath",
+        "operationName": "ApiFairuFileByPath",
+        "required": [
+            "path"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "fairuFileByFingerprint": {
+        "args": {
+            "fingerprint": "String!"
+        },
+        "kind": "query",
+        "field": "fairuFileByFingerprint",
+        "operationName": "ApiFairuFileByFingerprint",
+        "required": [
+            "fingerprint"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "fairuSearch": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String!",
+            "folders": "[ID!]",
+            "includeDescendants": "Boolean",
+            "orderBy": "String",
+            "orderDirection": "FairuSortingDirection"
+        },
+        "kind": "query",
+        "field": "fairuSearch",
+        "operationName": "ApiFairuSearch",
+        "required": [
+            "search"
+        ],
+        "selection": "{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuFileComments": {
+        "args": {
+            "file": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuFileComments",
+        "operationName": "ApiFairuFileComments",
+        "required": [
+            "file"
+        ],
+        "selection": "{ __typename id file_id }"
+    },
+    "fairuMultipleFiles": {
+        "args": {
+            "ids": "[ID!]"
+        },
+        "kind": "query",
+        "field": "fairuMultipleFiles",
+        "operationName": "ApiFairuMultipleFiles",
+        "required": [],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "fairuFilesTotalSize": {
+        "args": {
+            "ids": "[ID!]!"
+        },
+        "kind": "query",
+        "field": "fairuFilesTotalSize",
+        "operationName": "ApiFairuFilesTotalSize",
+        "required": [
+            "ids"
+        ],
+        "selection": ""
+    },
+    "fairuFiles": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "folder": "ID",
+            "search": "String",
+            "filter": "FairuFolderFilter"
+        },
+        "kind": "query",
+        "field": "fairuFiles",
+        "operationName": "ApiFairuFiles",
+        "required": [],
+        "selection": "{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuFilesCursor": {
+        "args": {
+            "first": "Int",
+            "after": "String",
+            "folder": "ID"
+        },
+        "kind": "query",
+        "field": "fairuFilesCursor",
+        "operationName": "ApiFairuFilesCursor",
+        "required": [],
+        "selection": "{ __typename data { __typename id name mime } pageInfo { __typename endCursor hasNextPage } }"
+    },
+    "fairuFolder": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "folder": "ID",
+            "search": "String",
+            "globalSearch": "Boolean",
+            "orderBy": "String",
+            "orderDirection": "FairuSortingDirection",
+            "onlyFolder": "Boolean"
+        },
+        "kind": "query",
+        "field": "fairuFolder",
+        "operationName": "ApiFairuFolder",
+        "required": [],
+        "selection": "{ __typename data { __typename ... on FairuAsset { id name mime } ... on FairuFolder { id name } } paginatorInfo { __typename total currentPage lastPage hasMorePages } }"
+    },
+    "fairuFolderByPath": {
+        "args": {
+            "path": "String!"
+        },
+        "kind": "query",
+        "field": "fairuFolderByPath",
+        "operationName": "ApiFairuFolderByPath",
+        "required": [
+            "path"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "fairuAllFilesFlat": {
+        "args": {
+            "afterCursor": "String",
+            "limit": "Int"
+        },
+        "kind": "query",
+        "field": "fairuAllFilesFlat",
+        "operationName": "ApiFairuAllFilesFlat",
+        "required": [],
+        "selection": "{ __typename entries { __typename id name path mime size } nextCursor hasMore }"
+    },
+    "fairuGallery": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuGallery",
+        "operationName": "ApiFairuGallery",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name items { __typename id mime size name url } }"
+    },
+    "fairuGalleries": {
+        "args": {
+            "tenants": "[ID!]!",
+            "page": "Int",
+            "perPage": "Int",
+            "from": "String",
+            "until": "String",
+            "search": "String",
+            "orderBy": "String",
+            "orderDirection": "String"
+        },
+        "kind": "query",
+        "field": "fairuGalleries",
+        "operationName": "ApiFairuGalleries",
+        "required": [
+            "tenants"
+        ],
+        "selection": "{ __typename data { __typename id name items { __typename id mime size name url } } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuCopyrights": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuCopyrights",
+        "operationName": "ApiFairuCopyrights",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuCopyright": {
+        "args": {
+            "id": "ID"
+        },
+        "kind": "query",
+        "field": "fairuCopyright",
+        "operationName": "ApiFairuCopyright",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuTags": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuTags",
+        "operationName": "ApiFairuTags",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuLabels": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuLabels",
+        "operationName": "ApiFairuLabels",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuTag": {
+        "args": {
+            "id": "ID"
+        },
+        "kind": "query",
+        "field": "fairuTag",
+        "operationName": "ApiFairuTag",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuBlueprints": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuBlueprints",
+        "operationName": "ApiFairuBlueprints",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuBlueprint": {
+        "args": {
+            "id": "ID",
+            "handle": "String"
+        },
+        "kind": "query",
+        "field": "fairuBlueprint",
+        "operationName": "ApiFairuBlueprint",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuFieldsets": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuFieldsets",
+        "operationName": "ApiFairuFieldsets",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuFieldset": {
+        "args": {
+            "id": "ID",
+            "handle": "String"
+        },
+        "kind": "query",
+        "field": "fairuFieldset",
+        "operationName": "ApiFairuFieldset",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuCatalogs": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String",
+            "includeFieldScoped": "Boolean"
+        },
+        "kind": "query",
+        "field": "fairuCatalogs",
+        "operationName": "ApiFairuCatalogs",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuCatalog": {
+        "args": {
+            "id": "ID",
+            "handle": "String"
+        },
+        "kind": "query",
+        "field": "fairuCatalog",
+        "operationName": "ApiFairuCatalog",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuFolderBlueprints": {
+        "args": {
+            "folder": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuFolderBlueprints",
+        "operationName": "ApiFairuFolderBlueprints",
+        "required": [
+            "folder"
+        ],
+        "selection": "{ __typename blueprint { __typename id handle name } source folder_id }"
+    },
+    "fairuFilesByMetadata": {
+        "args": {
+            "filters": "[FairuMetadataFilterInput!]",
+            "folder": "ID",
+            "folders": "[ID!]",
+            "includeDescendants": "Boolean",
+            "onlyIncomplete": "Boolean",
+            "search": "String",
+            "page": "Int",
+            "perPage": "Int",
+            "orderBy": "String",
+            "orderDirection": "FairuSortingDirection"
+        },
+        "kind": "query",
+        "field": "fairuFilesByMetadata",
+        "operationName": "ApiFairuFilesByMetadata",
+        "required": [],
+        "selection": "{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuMetadataFacets": {
+        "args": {
+            "filters": "[FairuMetadataFilterInput!]",
+            "folder": "ID",
+            "folders": "[ID!]",
+            "includeDescendants": "Boolean",
+            "onlyIncomplete": "Boolean",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuMetadataFacets",
+        "operationName": "ApiFairuMetadataFacets",
+        "required": [],
+        "selection": "{ __typename handle name type options { __typename value label total } }"
+    },
+    "fairuFilesByTag": {
+        "args": {
+            "tagIds": "[ID!]",
+            "tagNames": "[String!]",
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String",
+            "orderBy": "String",
+            "orderDirection": "FairuSortingDirection"
+        },
+        "kind": "query",
+        "field": "fairuFilesByTag",
+        "operationName": "ApiFairuFilesByTag",
+        "required": [],
+        "selection": "{ __typename data { __typename id mime size name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuLicenses": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuLicenses",
+        "operationName": "ApiFairuLicenses",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuLicense": {
+        "args": {
+            "id": "ID"
+        },
+        "kind": "query",
+        "field": "fairuLicense",
+        "operationName": "ApiFairuLicense",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuWorkflows": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuWorkflows",
+        "operationName": "ApiFairuWorkflows",
+        "required": [],
+        "selection": "{ __typename data { __typename id name status } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuWorkflow": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuWorkflow",
+        "operationName": "ApiFairuWorkflow",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "fairuUsers": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuUsers",
+        "operationName": "ApiFairuUsers",
+        "required": [],
+        "selection": "{ __typename data { __typename id name status } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuUser": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuUser",
+        "operationName": "ApiFairuUser",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "fairuPermissions": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuPermissions",
+        "operationName": "ApiFairuPermissions",
+        "required": [],
+        "selection": ""
+    },
+    "fairuRoles": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuRoles",
+        "operationName": "ApiFairuRoles",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuRole": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuRole",
+        "operationName": "ApiFairuRole",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "fairuDisks": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuDisks",
+        "operationName": "ApiFairuDisks",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuDisk": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuDisk",
+        "operationName": "ApiFairuDisk",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "fairuDiskStatus": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuDiskStatus",
+        "operationName": "ApiFairuDiskStatus",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id syncing open pending synced failed }"
+    },
+    "fairuBackups": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuBackups",
+        "operationName": "ApiFairuBackups",
+        "required": [],
+        "selection": "{ __typename data { __typename id name } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuBackup": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuBackup",
+        "operationName": "ApiFairuBackup",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "fairuDmcas": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuDmcas",
+        "operationName": "ApiFairuDmcas",
+        "required": [],
+        "selection": "{ __typename data { __typename id name status } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuDmca": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuDmca",
+        "operationName": "ApiFairuDmca",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "fairuRakuCredentials": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuRakuCredentials",
+        "operationName": "ApiFairuRakuCredentials",
+        "required": [],
+        "selection": "{ __typename id name expires_at }"
+    },
+    "fairuWebhooks": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int"
+        },
+        "kind": "query",
+        "field": "fairuWebhooks",
+        "operationName": "ApiFairuWebhooks",
+        "required": [],
+        "selection": "{ __typename data { __typename id name url } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuWebhook": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuWebhook",
+        "operationName": "ApiFairuWebhook",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name url }"
+    },
+    "fairuSubTenants": {
+        "args": {},
+        "kind": "query",
+        "field": "fairuSubTenants",
+        "operationName": "ApiFairuSubTenants",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "fairuVideoChannels": {
+        "args": {
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannels",
+        "operationName": "ApiFairuVideoChannels",
+        "required": [],
+        "selection": "{ __typename data { __typename id name kind } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuPublicRadioStation": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuPublicRadioStation",
+        "operationName": "ApiFairuPublicRadioStation",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name description url website logo cover accent publicDesign { __typename background surface accent border border_width radius } radio { __typename id channel_id name status revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename episode_id kind title artwork_url offset_seconds duration_seconds } } }"
+    },
+    "fairuPodcastImport": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuPodcastImport",
+        "operationName": "ApiFairuPodcastImport",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id status source_url feed_url channel_id message episodes_total episodes_queued episodes_skipped episodes_failed created_at updated_at }"
+    },
+    "fairuVideoChannel": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannel",
+        "operationName": "ApiFairuVideoChannel",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name slug kind description playlist_enabled playlist_shuffle auto_sync auto_import_files radio_settings ad_clips episodes { __typename id title description asset { __typename id name mime url } cover_image { __typename id url } advertising { __typename vmap preRoll midRolls { __typename at tagUrl } clips { __typename id title src position time duration skip_after click_url } } } }"
+    },
+    "fairuVideoChannelRadios": {
+        "args": {
+            "channel": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannelRadios",
+        "operationName": "ApiFairuVideoChannelRadios",
+        "required": [
+            "channel"
+        ],
+        "selection": "{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }"
+    },
+    "fairuVideoChannelRadio": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannelRadio",
+        "operationName": "ApiFairuVideoChannelRadio",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }"
+    },
+    "fairuPublicVideoChannelRadio": {
+        "args": {
+            "token": "String!"
+        },
+        "kind": "query",
+        "field": "fairuPublicVideoChannelRadio",
+        "operationName": "ApiFairuPublicVideoChannelRadio",
+        "required": [
+            "token"
+        ],
+        "selection": "{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }"
+    },
+    "fairuVideoChannelBySlug": {
+        "args": {
+            "slug": "String!"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannelBySlug",
+        "operationName": "ApiFairuVideoChannelBySlug",
+        "required": [
+            "slug"
+        ],
+        "selection": "{ __typename id name kind }"
+    },
+    "fairuVideoChannelSchedule": {
+        "args": {
+            "from": "DateTime",
+            "to": "DateTime",
+            "limit": "Int"
+        },
+        "kind": "query",
+        "field": "fairuVideoChannelSchedule",
+        "operationName": "ApiFairuVideoChannelSchedule",
+        "required": [],
+        "selection": "{ __typename id title }"
+    },
+    "fairuPublicVideoChannel": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "query",
+        "field": "fairuPublicVideoChannel",
+        "operationName": "ApiFairuPublicVideoChannel",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name slug kind description cover_image { __typename id url } episodes { __typename id title description asset { __typename id name mime url } cover_image { __typename id url } advertising { __typename vmap preRoll midRolls { __typename at tagUrl } clips { __typename id title src position time duration skip_after click_url } } } }"
+    },
+    "fairuPublicVideoChannels": {
+        "args": {
+            "tenant": "ID!",
+            "page": "Int",
+            "perPage": "Int",
+            "search": "String"
+        },
+        "kind": "query",
+        "field": "fairuPublicVideoChannels",
+        "operationName": "ApiFairuPublicVideoChannels",
+        "required": [
+            "tenant"
+        ],
+        "selection": "{ __typename data { __typename id name kind } paginatorInfo { __typename count total currentPage lastPage perPage hasMorePages } }"
+    },
+    "fairuPublicVideoChannelBySlug": {
+        "args": {
+            "tenant": "ID!",
+            "slug": "String!"
+        },
+        "kind": "query",
+        "field": "fairuPublicVideoChannelBySlug",
+        "operationName": "ApiFairuPublicVideoChannelBySlug",
+        "required": [
+            "tenant",
+            "slug"
+        ],
+        "selection": "{ __typename id name kind }"
+    },
+    "createFairuTenant": {
+        "args": {
+            "name": "String!"
+        },
+        "kind": "mutation",
+        "field": "createFairuTenant",
+        "operationName": "ApiCreateFairuTenant",
+        "required": [
+            "name"
+        ],
+        "selection": "{ __typename id name api_key }"
+    },
+    "updateFairuTenant": {
+        "args": {
+            "name": "String",
+            "force_license": "Boolean",
+            "use_ai": "Boolean",
+            "use_ai_onupload": "Boolean",
+            "avatar_id": "ID",
+            "fallback_image_id": "ID",
+            "fallback_image_blocked_id": "ID",
+            "ai_language": "String",
+            "ai_nsfw": "Boolean",
+            "ai_blur_faces": "Boolean",
+            "force_file_alt": "Boolean",
+            "force_file_description": "Boolean",
+            "force_file_caption": "Boolean",
+            "force_file_copyright": "Boolean",
+            "force_file_policy": "Boolean",
+            "block_files_with_error": "Boolean",
+            "custom_domain": "String",
+            "hide_dotfiles": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "updateFairuTenant",
+        "operationName": "ApiUpdateFairuTenant",
+        "required": [],
+        "selection": "{ __typename id name }"
+    },
+    "createFairuUploadLink": {
+        "args": {
+            "type": "FairuUploadType",
+            "download_url": "String",
+            "folder": "ID",
+            "filename": "String!",
+            "id": "ID",
+            "fileSize": "Int",
+            "alt": "String",
+            "caption": "String",
+            "description": "String",
+            "focal_point": "String",
+            "copyright": "String"
+        },
+        "kind": "mutation",
+        "field": "createFairuUploadLink",
+        "operationName": "ApiCreateFairuUploadLink",
+        "required": [
+            "filename"
+        ],
+        "selection": "{ __typename id upload_url sync_url mime }"
+    },
+    "initFairuMultipartUpload": {
+        "args": {
+            "filename": "String!",
+            "folder": "ID",
+            "fileSize": "Int",
+            "contentType": "String",
+            "alt": "String",
+            "caption": "String",
+            "description": "String",
+            "copyright": "String"
+        },
+        "kind": "mutation",
+        "field": "initFairuMultipartUpload",
+        "operationName": "ApiInitFairuMultipartUpload",
+        "required": [
+            "filename"
+        ],
+        "selection": "{ __typename id uploadId partSize totalParts sync_url parts { __typename partNumber uploadUrl } }"
+    },
+    "getFairuMultipartPartUrl": {
+        "args": {
+            "fileId": "ID!",
+            "uploadId": "String!",
+            "partNumber": "Int!"
+        },
+        "kind": "mutation",
+        "field": "getFairuMultipartPartUrl",
+        "operationName": "ApiGetFairuMultipartPartUrl",
+        "required": [
+            "fileId",
+            "uploadId",
+            "partNumber"
+        ],
+        "selection": "{ __typename partNumber uploadUrl }"
+    },
+    "completeFairuMultipartUpload": {
+        "args": {
+            "fileId": "ID!",
+            "uploadId": "String!",
+            "parts": "[FairuMultipartPartInput!]!"
+        },
+        "kind": "mutation",
+        "field": "completeFairuMultipartUpload",
+        "operationName": "ApiCompleteFairuMultipartUpload",
+        "required": [
+            "fileId",
+            "uploadId",
+            "parts"
+        ],
+        "selection": "{ __typename id upload_url sync_url mime }"
+    },
+    "abortFairuMultipartUpload": {
+        "args": {
+            "fileId": "ID!",
+            "uploadId": "String!"
+        },
+        "kind": "mutation",
+        "field": "abortFairuMultipartUpload",
+        "operationName": "ApiAbortFairuMultipartUpload",
+        "required": [
+            "fileId",
+            "uploadId"
+        ],
+        "selection": ""
+    },
+    "createFairuGallery": {
+        "args": {
+            "data": "FairuGalleryDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuGallery",
+        "operationName": "ApiCreateFairuGallery",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name items { __typename id mime size name url } }"
+    },
+    "updateFairuGallery": {
+        "args": {
+            "data": "FairuGalleryDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuGallery",
+        "operationName": "ApiUpdateFairuGallery",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name items { __typename id mime size name url } }"
+    },
+    "deleteFairuGallery": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuGallery",
+        "operationName": "ApiDeleteFairuGallery",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuGalleryShareLink": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "createFairuGalleryShareLink",
+        "operationName": "ApiCreateFairuGalleryShareLink",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuSubTenant": {
+        "args": {
+            "name": "String!"
+        },
+        "kind": "mutation",
+        "field": "createFairuSubTenant",
+        "operationName": "ApiCreateFairuSubTenant",
+        "required": [
+            "name"
+        ],
+        "selection": "{ __typename id name api_key }"
+    },
+    "detachFairuSubTenant": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "detachFairuSubTenant",
+        "operationName": "ApiDetachFairuSubTenant",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuSubTenant": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuSubTenant",
+        "operationName": "ApiDeleteFairuSubTenant",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuDisk": {
+        "args": {
+            "data": "FairuDiskDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuDisk",
+        "operationName": "ApiCreateFairuDisk",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuDisk": {
+        "args": {
+            "data": "FairuDiskDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuDisk",
+        "operationName": "ApiUpdateFairuDisk",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuDisk": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuDisk",
+        "operationName": "ApiDeleteFairuDisk",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuBackup": {
+        "args": {
+            "data": "FairuBackupDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuBackup",
+        "operationName": "ApiCreateFairuBackup",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuBackup": {
+        "args": {
+            "data": "FairuBackupDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuBackup",
+        "operationName": "ApiUpdateFairuBackup",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuBackup": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuBackup",
+        "operationName": "ApiDeleteFairuBackup",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuRole": {
+        "args": {
+            "data": "FairuRoleDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuRole",
+        "operationName": "ApiCreateFairuRole",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuRole": {
+        "args": {
+            "data": "FairuRoleDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuRole",
+        "operationName": "ApiUpdateFairuRole",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuRole": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuRole",
+        "operationName": "ApiDeleteFairuRole",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "inviteFairuUser": {
+        "args": {
+            "email": "String!",
+            "role": "ID!"
+        },
+        "kind": "mutation",
+        "field": "inviteFairuUser",
+        "operationName": "ApiInviteFairuUser",
+        "required": [
+            "email",
+            "role"
+        ],
+        "selection": ""
+    },
+    "deleteFairuUser": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuUser",
+        "operationName": "ApiDeleteFairuUser",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuWorkflow": {
+        "args": {
+            "data": "FairuWorkflowDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuWorkflow",
+        "operationName": "ApiCreateFairuWorkflow",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "updateFairuWorkflow": {
+        "args": {
+            "data": "FairuWorkflowDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuWorkflow",
+        "operationName": "ApiUpdateFairuWorkflow",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "deleteFairuWorkflow": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuWorkflow",
+        "operationName": "ApiDeleteFairuWorkflow",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuWebhook": {
+        "args": {
+            "data": "FairuWebhookDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuWebhook",
+        "operationName": "ApiCreateFairuWebhook",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name url }"
+    },
+    "updateFairuWebhook": {
+        "args": {
+            "data": "FairuWebhookDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuWebhook",
+        "operationName": "ApiUpdateFairuWebhook",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name url }"
+    },
+    "deleteFairuWebhooks": {
+        "args": {
+            "ids": "[ID!]!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuWebhooks",
+        "operationName": "ApiDeleteFairuWebhooks",
+        "required": [
+            "ids"
+        ],
+        "selection": ""
+    },
+    "updateFairuFile": {
+        "args": {
+            "data": "FairuFileDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuFile",
+        "operationName": "ApiUpdateFairuFile",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "archiveFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "archiveFairuFile",
+        "operationName": "ApiArchiveFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "deleteFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuFile",
+        "operationName": "ApiDeleteFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "blockFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "blockFairuFile",
+        "operationName": "ApiBlockFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "unblockFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "unblockFairuFile",
+        "operationName": "ApiUnblockFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "renameFairuFile": {
+        "args": {
+            "id": "ID!",
+            "name": "String!"
+        },
+        "kind": "mutation",
+        "field": "renameFairuFile",
+        "operationName": "ApiRenameFairuFile",
+        "required": [
+            "id",
+            "name"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "moveFairuFile": {
+        "args": {
+            "id": "ID!",
+            "parent": "ID"
+        },
+        "kind": "mutation",
+        "field": "moveFairuFile",
+        "operationName": "ApiMoveFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "moveFairuFolder": {
+        "args": {
+            "id": "ID!",
+            "parent": "ID"
+        },
+        "kind": "mutation",
+        "field": "moveFairuFolder",
+        "operationName": "ApiMoveFairuFolder",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "duplicateFairuFile": {
+        "args": {
+            "id": "ID!",
+            "parent": "ID"
+        },
+        "kind": "mutation",
+        "field": "duplicateFairuFile",
+        "operationName": "ApiDuplicateFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "redownloadFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "redownloadFairuFile",
+        "operationName": "ApiRedownloadFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "replaceFairuFile": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "replaceFairuFile",
+        "operationName": "ApiReplaceFairuFile",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id mime }"
+    },
+    "createFairuFolder": {
+        "args": {
+            "data": "FairuFolderDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuFolder",
+        "operationName": "ApiCreateFairuFolder",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuFolder": {
+        "args": {
+            "data": "FairuFolderDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuFolder",
+        "operationName": "ApiUpdateFairuFolder",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuFolder": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuFolder",
+        "operationName": "ApiDeleteFairuFolder",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "renameFairuFolder": {
+        "args": {
+            "id": "ID!",
+            "name": "String!"
+        },
+        "kind": "mutation",
+        "field": "renameFairuFolder",
+        "operationName": "ApiRenameFairuFolder",
+        "required": [
+            "id",
+            "name"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "createFairuFolderFTP": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "createFairuFolderFTP",
+        "operationName": "ApiCreateFairuFolderFTP",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "createFairuCopyright": {
+        "args": {
+            "data": "FairuCopyrightDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuCopyright",
+        "operationName": "ApiCreateFairuCopyright",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuCopyright": {
+        "args": {
+            "data": "FairuCopyrightDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuCopyright",
+        "operationName": "ApiUpdateFairuCopyright",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuCopyright": {
+        "args": {
+            "id": "ID!",
+            "deleteAssets": "Boolean",
+            "deleteLicenses": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuCopyright",
+        "operationName": "ApiDeleteFairuCopyright",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuTag": {
+        "args": {
+            "data": "FairuTagDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuTag",
+        "operationName": "ApiCreateFairuTag",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuTag": {
+        "args": {
+            "data": "FairuTagDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuTag",
+        "operationName": "ApiUpdateFairuTag",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuTag": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuTag",
+        "operationName": "ApiDeleteFairuTag",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuLabel": {
+        "args": {
+            "data": "FairuLabelDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuLabel",
+        "operationName": "ApiCreateFairuLabel",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuLabel": {
+        "args": {
+            "data": "FairuLabelDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuLabel",
+        "operationName": "ApiUpdateFairuLabel",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuLabel": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuLabel",
+        "operationName": "ApiDeleteFairuLabel",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuBlueprint": {
+        "args": {
+            "data": "FairuBlueprintDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuBlueprint",
+        "operationName": "ApiCreateFairuBlueprint",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuBlueprint": {
+        "args": {
+            "data": "FairuBlueprintDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuBlueprint",
+        "operationName": "ApiUpdateFairuBlueprint",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuBlueprint": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuBlueprint",
+        "operationName": "ApiDeleteFairuBlueprint",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuFieldset": {
+        "args": {
+            "data": "FairuFieldsetDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuFieldset",
+        "operationName": "ApiCreateFairuFieldset",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuFieldset": {
+        "args": {
+            "data": "FairuFieldsetDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuFieldset",
+        "operationName": "ApiUpdateFairuFieldset",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuFieldset": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuFieldset",
+        "operationName": "ApiDeleteFairuFieldset",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuField": {
+        "args": {
+            "data": "FairuFieldDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuField",
+        "operationName": "ApiCreateFairuField",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuField": {
+        "args": {
+            "data": "FairuFieldDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuField",
+        "operationName": "ApiUpdateFairuField",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuField": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuField",
+        "operationName": "ApiDeleteFairuField",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuCatalog": {
+        "args": {
+            "data": "FairuCatalogDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuCatalog",
+        "operationName": "ApiCreateFairuCatalog",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuCatalog": {
+        "args": {
+            "data": "FairuCatalogDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuCatalog",
+        "operationName": "ApiUpdateFairuCatalog",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "promoteFairuCatalog": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "promoteFairuCatalog",
+        "operationName": "ApiPromoteFairuCatalog",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "syncFairuCatalog": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "syncFairuCatalog",
+        "operationName": "ApiSyncFairuCatalog",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuCatalog": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuCatalog",
+        "operationName": "ApiDeleteFairuCatalog",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuCatalogEntry": {
+        "args": {
+            "data": "FairuCatalogEntryDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuCatalogEntry",
+        "operationName": "ApiCreateFairuCatalogEntry",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id }"
+    },
+    "updateFairuCatalogEntry": {
+        "args": {
+            "data": "FairuCatalogEntryDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuCatalogEntry",
+        "operationName": "ApiUpdateFairuCatalogEntry",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id }"
+    },
+    "deleteFairuCatalogEntry": {
+        "args": {
+            "id": "ID!",
+            "force": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuCatalogEntry",
+        "operationName": "ApiDeleteFairuCatalogEntry",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "updateFairuFilesMetadata": {
+        "args": {
+            "ids": "[ID!]!",
+            "metadata": "[FairuFileMetadataInput!]!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuFilesMetadata",
+        "operationName": "ApiUpdateFairuFilesMetadata",
+        "required": [
+            "ids",
+            "metadata"
+        ],
+        "selection": ""
+    },
+    "setFairuWatermark": {
+        "args": {
+            "ids": "[ID!]!",
+            "value": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "setFairuWatermark",
+        "operationName": "ApiSetFairuWatermark",
+        "required": [
+            "ids"
+        ],
+        "selection": ""
+    },
+    "createFairuLicense": {
+        "args": {
+            "data": "FairuLicenseDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuLicense",
+        "operationName": "ApiCreateFairuLicense",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "updateFairuLicense": {
+        "args": {
+            "data": "FairuLicenseDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuLicense",
+        "operationName": "ApiUpdateFairuLicense",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "deleteFairuLicense": {
+        "args": {
+            "id": "ID!",
+            "deleteAssets": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuLicense",
+        "operationName": "ApiDeleteFairuLicense",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuPdfSignatureRequest": {
+        "args": {
+            "data": "FairuFilePdfSignatureRequestDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuPdfSignatureRequest",
+        "operationName": "ApiCreateFairuPdfSignatureRequest",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id status }"
+    },
+    "startFairuPdfSignatureRequest": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "startFairuPdfSignatureRequest",
+        "operationName": "ApiStartFairuPdfSignatureRequest",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id status }"
+    },
+    "cancelFairuPdfSignatureRequest": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "cancelFairuPdfSignatureRequest",
+        "operationName": "ApiCancelFairuPdfSignatureRequest",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuDmcaComplain": {
+        "args": {
+            "data": "FairuDmcaComplainDTO!"
+        },
+        "kind": "mutation",
+        "field": "createFairuDmcaComplain",
+        "operationName": "ApiCreateFairuDmcaComplain",
+        "required": [
+            "data"
+        ],
+        "selection": ""
+    },
+    "updateFairuDmcaComplain": {
+        "args": {
+            "data": "FairuDmcaDTO!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuDmcaComplain",
+        "operationName": "ApiUpdateFairuDmcaComplain",
+        "required": [
+            "data"
+        ],
+        "selection": "{ __typename id name status }"
+    },
+    "createFairuFileAccessSignature": {
+        "args": {
+            "ids": "[ID!]!",
+            "valid_for_minutes": "Int"
+        },
+        "kind": "mutation",
+        "field": "createFairuFileAccessSignature",
+        "operationName": "ApiCreateFairuFileAccessSignature",
+        "required": [
+            "ids"
+        ],
+        "selection": "{ __typename file_id signature expires_at }"
+    },
+    "setFairuFileVisibility": {
+        "args": {
+            "id": "ID!",
+            "private": "Boolean!"
+        },
+        "kind": "mutation",
+        "field": "setFairuFileVisibility",
+        "operationName": "ApiSetFairuFileVisibility",
+        "required": [
+            "id",
+            "private"
+        ],
+        "selection": "{ __typename id mime size name url }"
+    },
+    "createFairuRakuCredential": {
+        "args": {
+            "name": "String",
+            "bucket": "String",
+            "permissions": "[String!]!"
+        },
+        "kind": "mutation",
+        "field": "createFairuRakuCredential",
+        "operationName": "ApiCreateFairuRakuCredential",
+        "required": [
+            "permissions"
+        ],
+        "selection": "{ __typename id name access_key_id secret_access_key bucket permissions }"
+    },
+    "revokeFairuRakuCredential": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "revokeFairuRakuCredential",
+        "operationName": "ApiRevokeFairuRakuCredential",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "deleteFairuRakuCredential": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuRakuCredential",
+        "operationName": "ApiDeleteFairuRakuCredential",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuFolderUploadShareLink": {
+        "args": {
+            "id": "ID!",
+            "expires_in": "FairuUploadShareLinkExpiration",
+            "name": "String"
+        },
+        "kind": "mutation",
+        "field": "createFairuFolderUploadShareLink",
+        "operationName": "ApiCreateFairuFolderUploadShareLink",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename id name url expires_at }"
+    },
+    "fairuFileUrlByPath": {
+        "args": {
+            "tenant": "ID!",
+            "path": "String!",
+            "width": "Int",
+            "height": "Int",
+            "focal_point": "String",
+            "withStoredFocalPoint": "Boolean",
+            "quality": "Int",
+            "version": "FairuAssetVideoVersions"
+        },
+        "kind": "mutation",
+        "field": "fairuFileUrlByPath",
+        "operationName": "ApiFairuFileUrlByPath",
+        "required": [
+            "tenant",
+            "path"
+        ],
+        "selection": ""
+    },
+    "createFairuVideoChannel": {
+        "args": {
+            "input": "FairuVideoChannelInput!"
+        },
+        "kind": "mutation",
+        "field": "createFairuVideoChannel",
+        "operationName": "ApiCreateFairuVideoChannel",
+        "required": [
+            "input"
+        ],
+        "selection": "{ __typename id name kind }"
+    },
+    "updateFairuVideoChannel": {
+        "args": {
+            "id": "ID!",
+            "input": "FairuVideoChannelInput!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuVideoChannel",
+        "operationName": "ApiUpdateFairuVideoChannel",
+        "required": [
+            "id",
+            "input"
+        ],
+        "selection": "{ __typename id name kind }"
+    },
+    "startFairuVideoChannelPlaylist": {
+        "args": {
+            "id": "ID!",
+            "shuffle": "Boolean",
+            "seed": "String",
+            "loop": "Boolean"
+        },
+        "kind": "mutation",
+        "field": "startFairuVideoChannelPlaylist",
+        "operationName": "ApiStartFairuVideoChannelPlaylist",
+        "required": [
+            "id"
+        ],
+        "selection": "{ __typename loop shuffle server_time_ms position_seconds elapsed_seconds duration_seconds current_index items { __typename duration_seconds offset_seconds } }"
+    },
+    "stopFairuVideoChannelPlaylist": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "stopFairuVideoChannelPlaylist",
+        "operationName": "ApiStopFairuVideoChannelPlaylist",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "startFairuVideoChannelRadio": {
+        "args": {
+            "channel": "ID!",
+            "input": "FairuVideoChannelRadioInput!"
+        },
+        "kind": "mutation",
+        "field": "startFairuVideoChannelRadio",
+        "operationName": "ApiStartFairuVideoChannelRadio",
+        "required": [
+            "channel",
+            "input"
+        ],
+        "selection": "{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }"
+    },
+    "controlFairuVideoChannelRadio": {
+        "args": {
+            "id": "ID!",
+            "command": "FairuRadioCommand!",
+            "revision": "Int!",
+            "position_seconds": "Float"
+        },
+        "kind": "mutation",
+        "field": "controlFairuVideoChannelRadio",
+        "operationName": "ApiControlFairuVideoChannelRadio",
+        "required": [
+            "id",
+            "command",
+            "revision"
+        ],
+        "selection": "{ __typename id name status channel_id revision program_revision program_update loop shuffle server_time_ms stream_origin_ms position_seconds elapsed_seconds duration_seconds current_index current_title listener_count listener_url share_url state_url stream_url expires_at items { __typename title duration_seconds episode_id kind artwork_url offset_seconds } }"
+    },
+    "updateFairuVideoChannelRadio": {
+        "args": {
+            "id": "ID!",
+            "crossfade_seconds": "Int!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuVideoChannelRadio",
+        "operationName": "ApiUpdateFairuVideoChannelRadio",
+        "required": [
+            "id",
+            "crossfade_seconds"
+        ],
+        "selection": "{ __typename id channel_id status revision crossfade_seconds }"
+    },
+    "syncFairuVideoChannelFiles": {
+        "args": {
+            "channel": "ID!",
+            "limit": "Int"
+        },
+        "kind": "mutation",
+        "field": "syncFairuVideoChannelFiles",
+        "operationName": "ApiSyncFairuVideoChannelFiles",
+        "required": [
+            "channel"
+        ],
+        "selection": ""
+    },
+    "updateFairuVideoChannelEpisode": {
+        "args": {
+            "channel": "ID!",
+            "id": "ID!",
+            "input": "FairuVideoChannelEpisodeUpdateInput!"
+        },
+        "kind": "mutation",
+        "field": "updateFairuVideoChannelEpisode",
+        "operationName": "ApiUpdateFairuVideoChannelEpisode",
+        "required": [
+            "channel",
+            "id",
+            "input"
+        ],
+        "selection": "{ __typename id title }"
+    },
+    "deleteFairuVideoChannel": {
+        "args": {
+            "id": "ID!"
+        },
+        "kind": "mutation",
+        "field": "deleteFairuVideoChannel",
+        "operationName": "ApiDeleteFairuVideoChannel",
+        "required": [
+            "id"
+        ],
+        "selection": ""
+    },
+    "createFairuVideoChannelSeason": {
+        "args": {
+            "channel": "ID!",
+            "input": "FairuVideoChannelSeasonInput!"
+        },
+        "kind": "mutation",
+        "field": "createFairuVideoChannelSeason",
+        "operationName": "ApiCreateFairuVideoChannelSeason",
+        "required": [
+            "channel",
+            "input"
+        ],
+        "selection": "{ __typename id name }"
+    },
+    "createFairuVideoChannelEpisode": {
+        "args": {
+            "season": "ID!",
+            "input": "FairuVideoChannelEpisodeInput!"
+        },
+        "kind": "mutation",
+        "field": "createFairuVideoChannelEpisode",
+        "operationName": "ApiCreateFairuVideoChannelEpisode",
+        "required": [
+            "season",
+            "input"
+        ],
+        "selection": "{ __typename id title }"
+    },
+    "importFairuPodcast": {
+        "args": {
+            "url": "String!"
+        },
+        "kind": "mutation",
+        "field": "importFairuPodcast",
+        "operationName": "ApiImportFairuPodcast",
+        "required": [
+            "url"
+        ],
+        "selection": "{ __typename id status source_url feed_url channel_id message episodes_total episodes_queued episodes_skipped episodes_failed created_at updated_at }"
+    },
+    "purgeFairuCache": {
+        "args": {
+            "ids": "[ID!]!"
+        },
+        "kind": "mutation",
+        "field": "purgeFairuCache",
+        "operationName": "ApiPurgeFairuCache",
+        "required": [
+            "ids"
+        ],
+        "selection": "{ __typename queued missing }"
+    }
+}
